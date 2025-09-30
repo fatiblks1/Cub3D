@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 14:08:37 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/09/30 15:41:48 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/09/30 15:47:11 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,18 @@ int ft_strcmp(char *s1,char *s2)
     return(0);
 }
 
+int print_str(char *s)
+{
+    int i;
+
+    i = 0;
+    while(s[i])
+    {
+        write(1,&s[i],1);
+        i++;
+    }
+}
+
 int count_dots(char *filename)
 {
     int c;
@@ -54,7 +66,6 @@ int count_dots(char *filename)
         return(0);
     return(1);
 }
-#include <stdio.h>
 
 int open_file(char *filename)
 {
@@ -67,7 +78,6 @@ int open_file(char *filename)
     line = get_next_line(fd);
     if(!line)
         return(0);
-    printf("%s",line);
     free(line);
     return(1);
 }
@@ -105,10 +115,11 @@ int check_file(char *filename)
 
 int main(int argc,char **argv)
 {
-    if(!check_file(argv[1]))
+    if(argc != 2)
     {
-        write(1,"0\n",2);
+        print_str("Usage: ./cub3d <map.cub>\n");
+        return(0);
     }
-    else
-        write(1,"1\n",2);
+    if(!check_file(argv[1]))
+        return(0);
 }
