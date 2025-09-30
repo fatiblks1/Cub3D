@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 14:08:37 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/09/30 15:08:52 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/09/30 15:41:48 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,7 @@ int count_dots(char *filename)
         return(0);
     return(1);
 }
+#include <stdio.h>
 
 int open_file(char *filename)
 {
@@ -66,9 +67,11 @@ int open_file(char *filename)
     line = get_next_line(fd);
     if(!line)
         return(0);
+    printf("%s",line);
     free(line);
     return(1);
 }
+
 
 int check_file(char *filename)
 {
@@ -95,10 +98,17 @@ int check_file(char *filename)
     free(s);
     if(!count_dots(filename))
         return(0);
+    if(!open_file(filename))
+        return(0);
+    return(1);
 }
 
 int main(int argc,char **argv)
 {
-    // check_file(argv[1]);
-    
+    if(!check_file(argv[1]))
+    {
+        write(1,"0\n",2);
+    }
+    else
+        write(1,"1\n",2);
 }
