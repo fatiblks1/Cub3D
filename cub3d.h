@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/09/30 15:05:27 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/01 11:51:36 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,16 @@
 #include <unistd.h>
 #include <stdlib.h>
 #include <fcntl.h>
+
+typedef struct s_check
+{
+    int no;
+    int so;
+    int we; 
+    int ea; 
+    int f; 
+    int c;
+}t_check;
 
 char *get_next_line(int fd);
 
