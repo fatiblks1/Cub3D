@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 14:08:37 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/04 19:35:37 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/04 20:41:36 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -208,6 +208,37 @@ int check_path(char *path)
     return(1);
 }
 
+
+int	ft_atoi(char *str)
+{
+	int		i;
+	int		sign;
+	long	result;
+
+	i = 0;
+	sign = 1;
+	result = 0;
+	while (str[i] == 32 || (str[i] >= 9 && str[i] <= 13))
+		i++;
+	if (str[i] == '-' || str[i] == '+')
+	{
+		if (str[i++] == '-')
+			sign *= -1;
+	}
+	while (str[i] && str[i] >= '0' && str[i] <= '9')
+	{
+		if (result > (LLONG_MAX - (str[i] - '0')) / 10)
+		{
+			if (sign == -1)
+				return (0);
+			return (-1);
+		}
+		result = result * 10 + (str[i++] - '0');
+	}
+	return (result * sign);
+}
+
+
 char *trim_line(char *line)
 {
     int start;
@@ -270,7 +301,7 @@ int check_repeat(int fd)
             line = get_next_line(fd);
             continue;
         }
-        if(!ft_strcmp(r,"NO") || !ft_strcmp(r,"SO") || !ft_strcmp(r,"WE") || !ft_strcmp(r,"EA"))
+        if(!ft_strcmp(r,"NO") || !ft_strcmp(r,"SO") || !ft_strcmp(r,"WE") || !ft_strcmp(r,"EA") || !ft_strcmp(r,"F") || !ft_strcmp(r,"C"))
             path = get_path(trimm);
         if(!ft_strcmp(r,"NO"))
         {
