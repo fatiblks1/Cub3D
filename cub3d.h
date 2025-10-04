@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/01 11:51:36 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/04 14:18:34 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ typedef struct s_check
 }t_check;
 
 char *get_next_line(int fd);
-
+char	*ft_strdup(char *s);
 
 
 

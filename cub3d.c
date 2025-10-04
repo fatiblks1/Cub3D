@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 14:08:37 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/01 18:25:30 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/04 19:35:37 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,15 +29,14 @@ int ft_strcmp(char *s1,char *s2)
     i = 0;
     while (s1[i] || s2[i])
     {
-        if(s1[i] == s2[i])
-            i++;
-        else
+        if(s1[i] != s2[i])
             return(1);
+        i++;
     }
     return(0);
 }
 
-int print_str(char *s)
+void print_str(char *s)
 {
     int i;
 
@@ -94,16 +93,15 @@ int open_file(char *filename)
     
     fd = open(filename,O_RDONLY);
     if(fd < 0)
-    {
+    { 
         print_str("Error\nCould not open file.\n");
         return(0);
     }
     
-    // Check if the file is readable/not empty using read, not GNL
     if (read(fd, buffer, 1) <= 0)
     {
         close(fd);
-        return(0); // File is empty or not readable
+        return(0);
     }
     
     close(fd);
@@ -161,6 +159,29 @@ char *get_word(char *s)
     return(r);
 }
 
+
+char	*ft_strdup(char *s)
+{
+	int	l;
+	int	i;
+	char	*r;
+
+	i = 0;
+	l = ft_strlen(s);
+	r = (char *)malloc((l + 1) * sizeof(char));
+	if (!r)
+	{
+		return (NULL);
+	}
+	while (s[i])
+	{
+		r[i] = s[i];
+		i++;
+	}
+	r[i] = '\0';
+	return (r);
+}
+
 char *get_path(char *line)
 {
     int i;
@@ -168,12 +189,11 @@ char *get_path(char *line)
     i = 0;
     while(line[i] && line[i] != ' ' && line[i] != '\t')
         i++;
-    while(line[i] && line[i] == ' ' && line[i] == '\t')
+    while(line[i] && (line[i] == ' ' || line[i] == '\t'))
         i++;
-    if(line[i])
-        return(line + i);
-    else
+    if(!line[i])
         return(NULL);
+    return(ft_strdup(line + i));
 }
 
 int check_path(char *path)
@@ -181,15 +201,38 @@ int check_path(char *path)
     int fd;
     
     fd = open(path,O_RDONLY);
+    free(path);
     if(fd < 0)
         return(0);
     close(fd);
     return(1);
 }
 
-int check_3_numbers(char *line)
+char *trim_line(char *line)
 {
-    
+    int start;
+    int end;
+    int len;
+    char *r;
+
+    start = 0;
+    end = ft_strlen(line) - 1;
+    while(line[start] && (line[start] == ' ' || line[start] == '\t'))
+        start++;
+    while (end >= start && (line[end] == ' ' || line[end] == '\t' || line[end] == '\n'))
+        end--;
+    len = end - start + 1;
+    r = malloc(len + 1);
+    if(!r)
+        return(NULL);
+    end = 0;
+    while(end < len)
+    {
+        r[end] = line[start + end];
+        end++;
+    }
+    r[len] = '\0';
+    return(r);
 }
 
 int check_repeat(int fd)
@@ -197,6 +240,8 @@ int check_repeat(int fd)
     char *line;
     char *r;
     t_check check;
+    char *trimm;
+    char *path;
     
     check.we = 0;
     check.so = 0;
@@ -206,55 +251,101 @@ int check_repeat(int fd)
     check.c = 0;
     
     line = get_next_line(fd);
+    
     if(!line)
         return(0);
     while (line)
     {
-        r = get_word(line);
+        trimm = trim_line(line);
         free(line);
+        if(!trimm)
+        {
+            line = get_next_line(fd);
+            continue;
+        }
+        r = get_word(trimm);
         if(!r)
-            return(0);
+        {
+            free(trimm);
+            line = get_next_line(fd);
+            continue;
+        }
+        if(!ft_strcmp(r,"NO") || !ft_strcmp(r,"SO") || !ft_strcmp(r,"WE") || !ft_strcmp(r,"EA"))
+            path = get_path(trimm);
         if(!ft_strcmp(r,"NO"))
         {
             if(check.no == 1)
             {
                 free(r);
+                free(trimm);
                 return(0);
             }
             check.no = 1;
+            if(!check_path(path))
+            {
+                free(r);
+                free(trimm);
+                return(0);
+            }
+            free(path);
         }
         else if(!ft_strcmp(r,"SO"))
         {
-            if(check.so == 1)
+           if(check.so == 1)
             {
                 free(r);
+                free(trimm);
                 return(0);
             }
             check.so = 1;
+            if(!check_path(path))
+            {
+                free(r);
+                free(trimm);
+                return(0);
+            }
+            free(path);
         }
         else if (!ft_strcmp(r,"WE"))
         {
             if(check.we == 1)
             {
                 free(r);
+                free(trimm);
                 return(0);
             }
             check.we = 1;
+            if(!check_path(path))
+            {
+                free(r);
+                free(trimm);
+                return(0);
+            }
+            free(path);
         }
         else if (!ft_strcmp(r,"EA"))
         {
             if(check.ea == 1)
             {
                 free(r);
+                free(trimm);
                 return(0);
             }
             check.ea = 1;
+            if(!check_path(path))
+            {
+                free(r);
+                free(trimm);
+                return(0);
+            }
+            free(path);
         }
         else if (!ft_strcmp(r,"F"))
         {
             if(check.f == 1)
             {
                 free(r);
+                free(trimm);
                 return(0);
             }
             check.f = 1;
@@ -264,10 +355,13 @@ int check_repeat(int fd)
             if(check.c == 1)
             {
                 free(r);
+                free(trimm);
                 return(0);
             }
             check.c = 1;
         }
+        free(trimm);
+        free(r);
         line = get_next_line(fd);
     }
     if(!check.no || !check.so || !check.we || !check.ea || !check.f || !check.c)
