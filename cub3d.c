@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 14:08:37 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/04 20:41:36 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/05 15:15:33 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -201,7 +201,6 @@ int check_path(char *path)
     int fd;
     
     fd = open(path,O_RDONLY);
-    free(path);
     if(fd < 0)
         return(0);
     close(fd);
@@ -266,7 +265,43 @@ char *trim_line(char *line)
     return(r);
 }
 
-int check_repeat(int fd)
+int is_num(char *num)
+{
+    int i;
+
+    i = 0;
+    if(!num || !num[0])
+        return(0);
+    while (num[i])
+    {
+        if(num[i] < '0' || num[i] > '9')
+            return(0);
+        i++;
+    }
+    return(1);
+}
+
+int check_color(char *color)
+{
+    char **colors;
+    int r;
+    int g;
+    int b;
+
+    colors = ft_split(color,',');
+    if(!colors || !colors[0] || !colors[1] || !colors[2] || colors[3])
+        return(0);
+    if(!is_num(colors[0]) || !is_num(colors[1]) || !is_num(colors[2]))
+        return(0);
+    r = ft_atoi(colors[0]);
+    g = ft_atoi(colors[1]);
+    b =ft_atoi(colors[2]);
+    if(r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255)
+        return(0);
+    return(1);
+}
+
+int check_map(int fd)
 {
     char *line;
     char *r;
@@ -380,6 +415,13 @@ int check_repeat(int fd)
                 return(0);
             }
             check.f = 1;
+            if(!check_color(path))
+            {
+                free(r);
+                free(trimm);
+                return(0);
+            }
+            free(path);
         }
         else if (!ft_strcmp(r,"C"))
         {
@@ -390,6 +432,13 @@ int check_repeat(int fd)
                 return(0);
             }
             check.c = 1;
+            if(!check_color(path))
+            {
+                free(r);
+                free(trimm);
+                return(0);
+            }
+            free(path);
         }
         free(trimm);
         free(r);
@@ -410,7 +459,7 @@ int main(int argc,char **argv)
     if(!check_file(argv[1]))
         return(0);
     int fd = open(argv[1],O_RDONLY);
-    if(!check_repeat(fd))
+    if(!check_map(fd))
     {
         write(1,"0\n",2);
     }
