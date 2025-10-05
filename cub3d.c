@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 14:08:37 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/05 15:15:33 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/05 16:48:33 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -301,6 +301,8 @@ int check_color(char *color)
     return(1);
 }
 
+
+
 int check_map(int fd)
 {
     char *line;
@@ -439,6 +441,10 @@ int check_map(int fd)
                 return(0);
             }
             free(path);
+        }
+        else if(trimm[0] && (trimm[0] == '1' || trimm[0] == '0'))
+        {
+            
         }
         free(trimm);
         free(r);
