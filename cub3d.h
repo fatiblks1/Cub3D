@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/07 17:39:58 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/07 18:37:20 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ typedef struct s_map_config
     
     int x;
     int y;
-    int direction;
+    char direction;
     
 }t_map_config;
 
