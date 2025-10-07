@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/05 15:09:53 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/07 17:39:58 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,27 @@
 #include <fcntl.h>
 #include <limits.h>
 
+
+
+typedef struct s_map_config
+{
+    char *no;
+    char *so;
+    char *we;
+    char *ea;
+    
+    int f;
+    int c;
+    
+    char **map;
+    int width;
+    int height;
+    
+    int x;
+    int y;
+    int direction;
+    
+}t_map_config;
 
 typedef struct s_check
 {

@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 14:08:37 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/05 16:48:33 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/07 17:28:20 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -289,7 +289,7 @@ int check_color(char *color)
     int b;
 
     colors = ft_split(color,',');
-    if(!colors || !colors[0] || !colors[1] || !colors[2] || colors[3])
+    if(!colors || !colors[0] || !colors[1] || !colors[2] || colors[3]) 
         return(0);
     if(!is_num(colors[0]) || !is_num(colors[1]) || !is_num(colors[2]))
         return(0);
@@ -300,7 +300,42 @@ int check_color(char *color)
         return(0);
     return(1);
 }
+ 
+char **add_line_to_map(int *height,char *line,char **map)
+{
+    char **tmp;
+    int i;
 
+    tmp = malloc(sizeof(char *)*(*height + 2));
+    if(!tmp)
+        return(NULL);
+    i = 0;
+    while (i < *height)
+    {
+        tmp[i] = map[i];
+        i++;
+    }
+    tmp[*height] = ft_strdup(line);
+    tmp[*height + 1] = NULL;
+    if(map)
+        free(map);
+    (*height)++;
+    return(tmp);
+    
+    
+}
+
+int handel_map(char *line)
+{
+    static int height;
+    char **map;
+
+    map = NULL;
+    map = add_line_to_map(&height,line,map);
+    if(!map)
+        return(0);
+    return(1);
+}
 
 
 int check_map(int fd)
@@ -444,7 +479,13 @@ int check_map(int fd)
         }
         else if(trimm[0] && (trimm[0] == '1' || trimm[0] == '0'))
         {
-            
+            if(!handel_map(trimm))
+            {
+                free(r);
+                free(trimm);
+                return(0);
+            }
+            free(path);
         }
         free(trimm);
         free(r);
