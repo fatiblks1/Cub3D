@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 14:08:37 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/07 18:58:36 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/08 12:14:34 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -438,6 +438,18 @@ int	check_map(int fd, t_map_config *map_config)
 	return (1);
 }
 
+int is_map_char(char c)
+{
+	if(c == '1' || c == '0' || c == 'N' || c == 'S' || c == 'E' || c == 'W')
+		return(1);
+	return(0);
+}
+
+int check_mini_map(t_map_config *map_config)
+{
+	
+}
+
 void print_map(t_map_config *map_config)
 {
     int i;
@@ -478,6 +490,7 @@ int	main(int argc, char **argv)
 	{
 		write(1, "0\n", 2);
 	}
+	
 	else
     {
         write(1, "1\n", 2);
