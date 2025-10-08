@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 14:08:37 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/08 12:14:34 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/08 20:48:20 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -447,7 +447,36 @@ int is_map_char(char c)
 
 int check_mini_map(t_map_config *map_config)
 {
+	int i;
+	int j;
+	int count_players;
+	int len;
 	
+	i = 0;
+	count_players = 0;
+	while(map_config->map[i])
+	{
+		j = 0;
+		len = ft_strlen(map_config->map[i]);
+		while(map_config->map[i][j])
+		{
+			if(!is_map_char(map_config->map[i][j]))
+				return(0);
+			if(map_config->map[i][j] == 'N' || map_config->map[i][j] == 'E' || 
+				map_config->map[i][j] == 'S' || map_config->map[i][j] == 'W')
+					count_players++;
+			if(map_config->map[i][j] == '0' || map_config->map[i][j] == 'N' || 
+				map_config->map[i][j] == 'E' || map_config->map[i][j] == 'S' || map_config->map[i][j] == 'W')
+				{
+					if(i == 0 || i == map_config->height - 1 || j == 0 || i == len - 1)
+						return(0);
+					//another condition her
+				}
+		}
+		if(count_players != 1)
+			return(0);
+		
+	}
 }
 
 void print_map(t_map_config *map_config)
