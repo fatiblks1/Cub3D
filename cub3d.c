@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 14:08:37 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/08 20:48:20 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/09 18:10:27 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -468,15 +468,20 @@ int check_mini_map(t_map_config *map_config)
 			if(map_config->map[i][j] == '0' || map_config->map[i][j] == 'N' || 
 				map_config->map[i][j] == 'E' || map_config->map[i][j] == 'S' || map_config->map[i][j] == 'W')
 				{
-					if(i == 0 || i == map_config->height - 1 || j == 0 || i == len - 1)
+					if(i == 0 || i == map_config->height - 1 || j == 0 || j == len - 1)
 						return(0);
 					//another condition her
+					if(map_config->map[i - 1][j] == ' ' || map_config->map[i + 1][j] == ' ' ||
+						 map_config->map[i][j + 1] == ' ' || map_config->map[i][j - 1] == ' ')
+						 	return(0);
 				}
+				j++;
 		}
-		if(count_players != 1)
-			return(0);
-		
+		i++;
 	}
+	if(count_players != 1)
+			return(0);
+		return(1);
 }
 
 void print_map(t_map_config *map_config)
@@ -515,16 +520,34 @@ int	main(int argc, char **argv)
 	fd = open(argv[1], O_RDONLY);
 	map_config.map = NULL;
 	map_config.height = 0;
-	if (!check_map(fd, &map_config))
+
+
+	if (check_map(fd, &map_config))
 	{
 		write(1, "0\n", 2);
+		print_map(&map_config);
+		if(!check_mini_map(&map_config))
+		{
+			write(1, "0\n", 2);
+		}
 	}
-	
 	else
-    {
-        write(1, "1\n", 2);
-        print_map(&map_config);
-    }
+		write(1, "0\n", 2);
+	
+	// if (!check_map(fd, &map_config))
+	// {
+	// 	write(1, "0\n", 2);
+	// }
+	// else
+	// 	write(1, "1\n", 2);
+	// print_map(&map_config);
+	// if(!check_mini_map(&map_config))
+	// {
+	// 	write(1, "0\n", 2);
+	// }
+	// else
+	// 	write(1, "1\n", 2);
+	
 	close(fd);
     return(0);
 }
