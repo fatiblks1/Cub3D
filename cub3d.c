@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 14:08:37 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/09 18:10:27 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/10 16:30:52 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -280,22 +280,63 @@ int	is_num(char *num)
 int	check_color(char *color)
 {
 	char	**colors;
-	int		r;
-	int		g;
-	int		b;
+	char *color_trimmed;
+	int i;
+	int	rgb[3];
 
 	colors = ft_split(color, ',');
 	if (!colors || !colors[0] || !colors[1] || !colors[2] || colors[3])
 		return (0);
-	if (!is_num(colors[0]) || !is_num(colors[1]) || !is_num(colors[2]))
-		return (0);
-	r = ft_atoi(colors[0]);
-	g = ft_atoi(colors[1]);
-	b = ft_atoi(colors[2]);
-	if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255)
-		return (0);
+	i = 0;
+	while(i < 3)
+	{
+		color_trimmed = trim_line(colors[i]);
+		if(!color_trimmed || !is_num(color_trimmed))
+			return(0);
+		rgb[i] = ft_atoi(color_trimmed);
+		if(rgb[i] < 0 || rgb[i] > 255)
+			return(0);
+		free(color_trimmed);
+		i++;
+	}
 	return (1);
 }
+
+
+
+// int	check_color(char *color_str)
+// {
+// 	char	**colors;
+// 	char	*trimmed_color;
+// 	int		rgb[3];
+// 	int		i;
+// 	int		is_valid;
+
+// 	colors = ft_split(color_str, ',');
+// 	if (!colors || !colors[0] || !colors[1] || !colors[2] || colors[3])
+// 		return (0); // Must have exactly 3 components
+// 	is_valid = 1;
+// 	i = 0;
+// 	while (i < 3)
+// 	{
+// 		trimmed_color = trim_line(colors[i]);
+// 		if (!is_num(trimmed_color))
+// 			is_valid = 0;
+// 		else
+// 		{
+// 			rgb[i] = ft_atoi(trimmed_color);
+// 			if (rgb[i] < 0 || rgb[i] > 255)
+// 				is_valid = 0;
+// 		}
+// 		free(trimmed_color);
+// 		free(colors[i]);
+// 		i++;
+// 	}
+// 	free(colors);
+// 	return (is_valid);
+// }
+
+
 
 char	**add_line_to_map(int *height, char *line, char **map)
 {
@@ -373,74 +414,149 @@ int	handel_directions_colors(char *r, char *path, t_check *check,
 	return (1);
 }
 
+
 int	check_map(int fd, t_map_config *map_config)
 {
 	char	*line;
 	char	*r;
 	t_check	check;
+	int		start_map = 0;
+	int		map_ended = 0;
 	char	*trimm;
 	char	*path;
 
-	check.we = 0;
-	check.so = 0;
-	check.no = 0;
-	check.ea = 0;
-	check.f = 0;
-	check.c = 0;
-	line = get_next_line(fd);
-	if (!line)
-		return (0);
-	while (line)
+		check.we = 0;
+		check.so = 0;
+		check.no = 0;
+		check.ea = 0;
+		check.f = 0;
+		check.c = 0;
+	while ((line = get_next_line(fd)))
 	{
 		trimm = trim_line(line);
 		free(line);
 		if (!trimm)
+			continue;
+
+		// --- handle empty lines ---
+		if (!trimm[0])
 		{
-			line = get_next_line(fd);
-			continue ;
+			if (start_map) // map already started -> empty line ends it
+				map_ended = 1;
+			free(trimm);
+			continue;
 		}
+
+		// --- after map ended, any non-empty line is invalid ---
+		if (map_ended)
+			return (free(trimm), 0);
+
 		r = get_word(trimm);
 		if (!r)
 		{
 			free(trimm);
-			line = get_next_line(fd);
-			continue ;
+			continue;
 		}
+
 		if (!ft_strcmp(r, "NO") || !ft_strcmp(r, "SO") || !ft_strcmp(r, "WE")
 			|| !ft_strcmp(r, "EA") || !ft_strcmp(r, "F") || !ft_strcmp(r, "C"))
 		{
+			if (start_map)
+				return (free(r), free(trimm), 0);
 			path = get_path(trimm);
 			if (!path || !handel_directions_colors(r, path, &check, map_config))
-			{
-				free(path);
-				free(trimm);
-				free(r);
-				return (0);
-			}
+				return (free(path), free(r), free(trimm), 0);
 			free(path);
 		}
-		if (trimm[0] && (trimm[0] == '1' || trimm[0] == '0'))
+		else if (trimm[0] == '1' || trimm[0] == '0')
 		{
+			start_map = 1;
 			if (!handel_map(trimm, map_config))
-			{
-				free(r);
-				free(trimm);
-				return (0);
-			}
+				return (free(r), free(trimm), 0);
 		}
 		free(trimm);
 		free(r);
-		line = get_next_line(fd);
 	}
-	if (!check.no || !check.so || !check.we || !check.ea || !check.f
-		|| !check.c)
+
+	if (!check.no || !check.so || !check.we || !check.ea || !check.f || !check.c)
 		return (0);
 	return (1);
 }
 
+// int	check_map(int fd, t_map_config *map_config)
+// {
+// 	char	*line;
+// 	char	*r;
+// 	t_check	check;
+// 	int start_map = 0;
+// 	char	*trimm;
+// 	char	*path;
+
+// 	check.we = 0;
+// 	check.so = 0;
+// 	check.no = 0;
+// 	check.ea = 0;
+// 	check.f = 0;
+// 	check.c = 0;
+// 	line = get_next_line(fd);
+// 	if (!line)
+// 		return (0);
+// 	while (line)
+// 	{
+// 		trimm = trim_line(line);
+// 		free(line);
+// 		if (!trimm || !trimm[0])
+// 		{
+// 			line = get_next_line(fd);
+// 			continue ;
+// 		}
+// 		r = get_word(trimm);
+// 		if (!r)
+// 		{
+// 			free(trimm);
+// 			line = get_next_line(fd);
+// 			continue ;
+// 		}
+// 		if (!ft_strcmp(r, "NO") || !ft_strcmp(r, "SO") || !ft_strcmp(r, "WE")
+// 			|| !ft_strcmp(r, "EA") || !ft_strcmp(r, "F") || !ft_strcmp(r, "C"))
+// 		{
+// 			if(start_map)
+// 				return(0);
+// 			path = get_path(trimm);
+// 			if (!path || !handel_directions_colors(r, path, &check, map_config))
+// 			{
+// 				free(path);
+// 				free(trimm);
+// 				free(r);
+// 				return (0);
+// 			}
+// 			free(path);
+// 		}
+// 		if (trimm[0] && (trimm[0] == '1' || trimm[0] == '0') && !trimm[1])
+// 			return(0);
+// 		if (trimm[0] && (trimm[0] == '1' || trimm[0] == '0'))
+// 		{
+// 			start_map = 1;
+// 			if (!handel_map(trimm, map_config))
+// 			{
+// 				free(r);
+// 				free(trimm);
+// 				return (0);
+// 			}
+// 		}
+// 		free(trimm);
+// 		free(r);
+// 		line = get_next_line(fd);
+// 	}
+// 	if (!check.no || !check.so || !check.we || !check.ea || !check.f
+// 		|| !check.c)
+// 		return (0);
+// 	return (1);
+// }
+
 int is_map_char(char c)
 {
-	if(c == '1' || c == '0' || c == 'N' || c == 'S' || c == 'E' || c == 'W')
+	if(c == '1' || c == '0' || c == 'N' || c == 'S' || c == 'E' || c == 'W' || c == ' ')
 		return(1);
 	return(0);
 }
@@ -452,6 +568,8 @@ int check_mini_map(t_map_config *map_config)
 	int count_players;
 	int len;
 	
+	if(!map_config || !map_config->map)
+		return(0);
 	i = 0;
 	count_players = 0;
 	while(map_config->map[i])
@@ -505,6 +623,56 @@ void print_map(t_map_config *map_config)
     }
 }
 
+// int	main(int argc, char **argv)
+// {
+// 	t_map_config	map_config;
+// 	int				fd;
+
+// 	if (argc != 2)
+// 	{
+// 		print_str("Usage: ./cub3d <map.cub>\n");
+// 		return (0);
+// 	}
+// 	if (!check_file(argv[1]))
+// 		return (0);
+// 	fd = open(argv[1], O_RDONLY);
+// 	map_config.map = NULL;
+// 	map_config.height = 0;
+
+
+// 	// if (check_map(fd, &map_config))
+// 	// {
+// 	// 	print_map(&map_config);
+// 	// 	if(!check_mini_map(&map_config))
+// 	// 	{
+// 	// 		write(1, "0\n", 2);
+// 	// 	}
+// 	// 	else
+// 	// 		write(1, "1\n", 2);
+// 	// }
+// 	// else
+// 	// 	write(1, "0\n", 2);
+	
+// 	if (!check_map(fd, &map_config))
+// 	{
+// 		write(1, "0\n", 2);
+// 	}
+// 	else
+// 		write(1, "1\n", 2);
+// 	print_map(&map_config);
+// 	if(!check_mini_map(&map_config))
+// 	{
+// 		write(1, "0\n", 2);
+// 	}
+// 	// else
+// 	// 	write(1, "1\n", 2);
+	
+// 	close(fd);
+//     return(0);
+// }
+
+
+
 int	main(int argc, char **argv)
 {
 	t_map_config	map_config;
@@ -513,41 +681,38 @@ int	main(int argc, char **argv)
 	if (argc != 2)
 	{
 		print_str("Usage: ./cub3d <map.cub>\n");
-		return (0);
+		return (1);
 	}
 	if (!check_file(argv[1]))
-		return (0);
+		return (1);
 	fd = open(argv[1], O_RDONLY);
+	if (fd < 0)
+		return (1);
 	map_config.map = NULL;
 	map_config.height = 0;
+	map_config.no = NULL;
+	map_config.so = NULL;
+	map_config.we = NULL;
+	map_config.ea = NULL;
 
-
-	if (check_map(fd, &map_config))
+	if (!check_map(fd, &map_config))
 	{
-		write(1, "0\n", 2);
-		print_map(&map_config);
-		if(!check_mini_map(&map_config))
-		{
-			write(1, "0\n", 2);
-		}
+		print_str("Error: Invalid map configuration.\n");
+		// Add cleanup function for allocated memory here
+		close(fd);
+		return (1);
 	}
-	else
-		write(1, "0\n", 2);
-	
-	// if (!check_map(fd, &map_config))
-	// {
-	// 	write(1, "0\n", 2);
-	// }
-	// else
-	// 	write(1, "1\n", 2);
-	// print_map(&map_config);
-	// if(!check_mini_map(&map_config))
-	// {
-	// 	write(1, "0\n", 2);
-	// }
-	// else
-	// 	write(1, "1\n", 2);
-	
+	print_str("Map configuration seems OK.\n");
+	print_map(&map_config);
+	if (!check_mini_map(&map_config))
+	{
+		print_str("Error: Mini-map is not valid (not closed or invalid chars).\n");
+		// Add cleanup function for allocated memory here
+		close(fd);
+		return (1);
+	}
+	print_str("Mini-map validation passed.\n");
 	close(fd);
-    return(0);
+	// Add cleanup function for all allocated memory here before exiting
+	return (0);
 }
