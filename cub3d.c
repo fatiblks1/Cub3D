@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 14:08:37 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/10 16:30:52 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/10 20:15:46 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -304,39 +304,6 @@ int	check_color(char *color)
 
 
 
-// int	check_color(char *color_str)
-// {
-// 	char	**colors;
-// 	char	*trimmed_color;
-// 	int		rgb[3];
-// 	int		i;
-// 	int		is_valid;
-
-// 	colors = ft_split(color_str, ',');
-// 	if (!colors || !colors[0] || !colors[1] || !colors[2] || colors[3])
-// 		return (0); // Must have exactly 3 components
-// 	is_valid = 1;
-// 	i = 0;
-// 	while (i < 3)
-// 	{
-// 		trimmed_color = trim_line(colors[i]);
-// 		if (!is_num(trimmed_color))
-// 			is_valid = 0;
-// 		else
-// 		{
-// 			rgb[i] = ft_atoi(trimmed_color);
-// 			if (rgb[i] < 0 || rgb[i] > 255)
-// 				is_valid = 0;
-// 		}
-// 		free(trimmed_color);
-// 		free(colors[i]);
-// 		i++;
-// 	}
-// 	free(colors);
-// 	return (is_valid);
-// }
-
-
 
 char	**add_line_to_map(int *height, char *line, char **map)
 {
@@ -622,55 +589,6 @@ void print_map(t_map_config *map_config)
         i++;
     }
 }
-
-// int	main(int argc, char **argv)
-// {
-// 	t_map_config	map_config;
-// 	int				fd;
-
-// 	if (argc != 2)
-// 	{
-// 		print_str("Usage: ./cub3d <map.cub>\n");
-// 		return (0);
-// 	}
-// 	if (!check_file(argv[1]))
-// 		return (0);
-// 	fd = open(argv[1], O_RDONLY);
-// 	map_config.map = NULL;
-// 	map_config.height = 0;
-
-
-// 	// if (check_map(fd, &map_config))
-// 	// {
-// 	// 	print_map(&map_config);
-// 	// 	if(!check_mini_map(&map_config))
-// 	// 	{
-// 	// 		write(1, "0\n", 2);
-// 	// 	}
-// 	// 	else
-// 	// 		write(1, "1\n", 2);
-// 	// }
-// 	// else
-// 	// 	write(1, "0\n", 2);
-	
-// 	if (!check_map(fd, &map_config))
-// 	{
-// 		write(1, "0\n", 2);
-// 	}
-// 	else
-// 		write(1, "1\n", 2);
-// 	print_map(&map_config);
-// 	if(!check_mini_map(&map_config))
-// 	{
-// 		write(1, "0\n", 2);
-// 	}
-// 	// else
-// 	// 	write(1, "1\n", 2);
-	
-// 	close(fd);
-//     return(0);
-// }
-
 
 
 int	main(int argc, char **argv)
