@@ -12,14 +12,11 @@
 
 #include "../cub3d.h"
 
-
-
-
 char	*ft_substr(char *s, int start, int len)
 {
 	char	*r;
-	int	i;
-	int	slen;
+	int		i;
+	int		slen;
 
 	if (!s)
 		return (NULL);
@@ -29,7 +26,7 @@ char	*ft_substr(char *s, int start, int len)
 		slen = ft_strlen(s) - start;
 	else
 		slen = len;
-	r = gar_coll((slen + 1) * sizeof(char),'a');
+	r = gar_coll((slen + 1) * sizeof(char), 'a');
 	if (!r)
 		return (NULL);
 	i = 0;
@@ -41,7 +38,6 @@ char	*ft_substr(char *s, int start, int len)
 	r[i] = '\0';
 	return (r);
 }
-
 
 char	**free_splitted(char **splitted, int i)
 {
@@ -100,7 +96,7 @@ char	**ft_split(char *s, char c)
 
 	if (!s)
 		return (NULL);
-	r = gar_coll((count(s, c) + 1) * sizeof(char *),'a');
+	r = gar_coll((count(s, c) + 1) * sizeof(char *), 'a');
 	if (!r)
 		return (NULL);
 	return (copy(s, c, r));

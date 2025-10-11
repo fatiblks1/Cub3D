@@ -12,7 +12,6 @@
 
 #include "../cub3d.h"
 
-
 t_gc	**gc_list(void)
 {
 	static t_gc	*head;
