@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 14:08:37 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/10 20:15:46 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/11 16:07:56 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -299,6 +299,7 @@ int	check_color(char *color)
 		free(color_trimmed);
 		i++;
 	}
+	//here i have to store the color
 	return (1);
 }
 
@@ -382,144 +383,74 @@ int	handel_directions_colors(char *r, char *path, t_check *check,
 }
 
 
-int	check_map(int fd, t_map_config *map_config)
-{
-	char	*line;
-	char	*r;
-	t_check	check;
-	int		start_map = 0;
-	int		map_ended = 0;
-	char	*trimm;
-	char	*path;
 
-		check.we = 0;
-		check.so = 0;
-		check.no = 0;
-		check.ea = 0;
-		check.f = 0;
-		check.c = 0;
-	while ((line = get_next_line(fd)))
+int check_map(int fd, t_map_config *map_config)
+{
+	char *line;
+	char *r;
+	t_check check ;
+	int start_map;
+	int end_map;
+	char *trimm;
+	char *path;
+
+
+	start_map = 0;
+	end_map = 0;
+	check.we = 0;
+	check.so = 0;
+	check.no = 0;
+	check.ea = 0;
+	check.f = 0;
+	check.c = 0;
+	while(line = get_next_line(fd))
 	{
 		trimm = trim_line(line);
 		free(line);
-		if (!trimm)
+		if(!trimm)
 			continue;
-
-		// --- handle empty lines ---
-		if (!trimm[0])
+		if(!trimm[0])
 		{
-			if (start_map) // map already started -> empty line ends it
-				map_ended = 1;
+			if(start_map)
+				end_map = 1;
 			free(trimm);
 			continue;
 		}
-
-		// --- after map ended, any non-empty line is invalid ---
-		if (map_ended)
-			return (free(trimm), 0);
-
+		if(end_map)
+			return(0);
 		r = get_word(trimm);
-		if (!r)
+		if(!r)
 		{
 			free(trimm);
 			continue;
 		}
-
-		if (!ft_strcmp(r, "NO") || !ft_strcmp(r, "SO") || !ft_strcmp(r, "WE")
-			|| !ft_strcmp(r, "EA") || !ft_strcmp(r, "F") || !ft_strcmp(r, "C"))
-		{
-			if (start_map)
-				return (free(r), free(trimm), 0);
-			path = get_path(trimm);
-			if (!path || !handel_directions_colors(r, path, &check, map_config))
-				return (free(path), free(r), free(trimm), 0);
-			free(path);
-		}
-		else if (trimm[0] == '1' || trimm[0] == '0')
+		if(!ft_strcmp(r,"NO") || !ft_strcmp(r,"SO") ||!ft_strcmp(r,"EA")
+				|| !ft_strcmp(r,"WE") || !ft_strcmp(r,"F") || !ft_strcmp(r,"C"))
+			{
+				if(start_map)
+					return(0);
+				path = get_path(trimm);
+				if(!path || !handel_directions_colors(r,path,&check,map_config))
+					return(0);
+				free(path);
+			}
+		else if(trimm[0] == '1' || trimm[0] == '0')
 		{
 			start_map = 1;
-			if (!handel_map(trimm, map_config))
-				return (free(r), free(trimm), 0);
+			if(!handel_map(trimm,map_config))
+				return(0);
 		}
 		free(trimm);
 		free(r);
 	}
-
-	if (!check.no || !check.so || !check.we || !check.ea || !check.f || !check.c)
-		return (0);
-	return (1);
+	if(!check.no || !check.so || !check.we || !check.ea ||
+		!check.f || !check.c)
+			return(0);
+	return(1);
 }
 
-// int	check_map(int fd, t_map_config *map_config)
-// {
-// 	char	*line;
-// 	char	*r;
-// 	t_check	check;
-// 	int start_map = 0;
-// 	char	*trimm;
-// 	char	*path;
 
-// 	check.we = 0;
-// 	check.so = 0;
-// 	check.no = 0;
-// 	check.ea = 0;
-// 	check.f = 0;
-// 	check.c = 0;
-// 	line = get_next_line(fd);
-// 	if (!line)
-// 		return (0);
-// 	while (line)
-// 	{
-// 		trimm = trim_line(line);
-// 		free(line);
-// 		if (!trimm || !trimm[0])
-// 		{
-// 			line = get_next_line(fd);
-// 			continue ;
-// 		}
-// 		r = get_word(trimm);
-// 		if (!r)
-// 		{
-// 			free(trimm);
-// 			line = get_next_line(fd);
-// 			continue ;
-// 		}
-// 		if (!ft_strcmp(r, "NO") || !ft_strcmp(r, "SO") || !ft_strcmp(r, "WE")
-// 			|| !ft_strcmp(r, "EA") || !ft_strcmp(r, "F") || !ft_strcmp(r, "C"))
-// 		{
-// 			if(start_map)
-// 				return(0);
-// 			path = get_path(trimm);
-// 			if (!path || !handel_directions_colors(r, path, &check, map_config))
-// 			{
-// 				free(path);
-// 				free(trimm);
-// 				free(r);
-// 				return (0);
-// 			}
-// 			free(path);
-// 		}
-// 		if (trimm[0] && (trimm[0] == '1' || trimm[0] == '0') && !trimm[1])
-// 			return(0);
-// 		if (trimm[0] && (trimm[0] == '1' || trimm[0] == '0'))
-// 		{
-// 			start_map = 1;
-// 			if (!handel_map(trimm, map_config))
-// 			{
-// 				free(r);
-// 				free(trimm);
-// 				return (0);
-// 			}
-// 		}
-// 		free(trimm);
-// 		free(r);
-// 		line = get_next_line(fd);
-// 	}
-// 	if (!check.no || !check.so || !check.we || !check.ea || !check.f
-// 		|| !check.c)
-// 		return (0);
-// 	return (1);
-// }
+
 
 int is_map_char(char c)
 {
@@ -543,19 +474,25 @@ int check_mini_map(t_map_config *map_config)
 	{
 		j = 0;
 		len = ft_strlen(map_config->map[i]);
+		if(len > map_config->width)
+			map_config -> width = len;
 		while(map_config->map[i][j])
 		{
 			if(!is_map_char(map_config->map[i][j]))
 				return(0);
 			if(map_config->map[i][j] == 'N' || map_config->map[i][j] == 'E' || 
 				map_config->map[i][j] == 'S' || map_config->map[i][j] == 'W')
+				{
 					count_players++;
+					map_config->x = j + 1;
+					map_config->y = i + 1;
+					map_config->direction = map_config->map[i][j];
+				}
 			if(map_config->map[i][j] == '0' || map_config->map[i][j] == 'N' || 
 				map_config->map[i][j] == 'E' || map_config->map[i][j] == 'S' || map_config->map[i][j] == 'W')
 				{
 					if(i == 0 || i == map_config->height - 1 || j == 0 || j == len - 1)
 						return(0);
-					//another condition her
 					if(map_config->map[i - 1][j] == ' ' || map_config->map[i + 1][j] == ' ' ||
 						 map_config->map[i][j + 1] == ' ' || map_config->map[i][j - 1] == ' ')
 						 	return(0);
@@ -569,12 +506,40 @@ int check_mini_map(t_map_config *map_config)
 		return(1);
 }
 
+#include <stdio.h>
+
+
 void print_map(t_map_config *map_config)
 {
     int i;
 
-    if (!map_config || !map_config->map)
+    if (!map_config)
+    {
+        printf("Map config is NULL\n");
         return;
+    }
+
+    printf("=== Map Configuration ===\n");
+    printf("NO: %s\n", map_config->no ? map_config->no : "(null)");
+    printf("SO: %s\n", map_config->so ? map_config->so : "(null)");
+    printf("WE: %s\n", map_config->we ? map_config->we : "(null)");
+    printf("EA: %s\n", map_config->ea ? map_config->ea : "(null)");
+
+    printf("Floor color (F): %d\n", map_config->f);
+    printf("Ceiling color (C): %d\n", map_config->c);
+
+    printf("Width: %d\n", map_config->width);
+    printf("Height: %d\n", map_config->height);
+
+    printf("Player position: x = %d, y = %d\n", map_config->x, map_config->y);
+    printf("Player direction: %c\n", map_config->direction);
+
+    printf("\n=== MAP ===\n");
+    if (!map_config->map)
+    {
+        printf("(Map is NULL)\n");
+        return;
+    }
 
     i = 0;
     while (i < map_config->height)
@@ -585,10 +550,11 @@ void print_map(t_map_config *map_config)
             write(1, &map_config->map[i][j], 1);
             j++;
         }
-        write(1, "\n", 1); // newline after each row
+        write(1, "\n", 1);
         i++;
     }
 }
+
 
 
 int	main(int argc, char **argv)
@@ -608,6 +574,7 @@ int	main(int argc, char **argv)
 		return (1);
 	map_config.map = NULL;
 	map_config.height = 0;
+	map_config.width = 0;
 	map_config.no = NULL;
 	map_config.so = NULL;
 	map_config.we = NULL;
@@ -621,7 +588,7 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	print_str("Map configuration seems OK.\n");
-	print_map(&map_config);
+	
 	if (!check_mini_map(&map_config))
 	{
 		print_str("Error: Mini-map is not valid (not closed or invalid chars).\n");
@@ -629,6 +596,7 @@ int	main(int argc, char **argv)
 		close(fd);
 		return (1);
 	}
+	print_map(&map_config);
 	print_str("Mini-map validation passed.\n");
 	close(fd);
 	// Add cleanup function for all allocated memory here before exiting
