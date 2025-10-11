@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 14:08:37 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/11 16:07:56 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/11 18:43:14 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,25 +85,25 @@ int	count_dots(char *filename)
 //     return(1);
 // }
 
-// FIXED open_file (Avoids GNL side effects)
-int	open_file(char *filename)
-{
-	int		fd;
-	char	buffer[1];
 
-	fd = open(filename, O_RDONLY);
-	if (fd < 0)
+int open_file(char *filename)
+{
+	int fd;
+	char buffer[1];
+	
+	fd = open(filename,O_RDONLY);
+	if(fd < 0)
 	{
-		print_str("Error\nCould not open file.\n");
-		return (0);
+		print_str("couldn't open the file.\n");
+		return(0);
 	}
-	if (read(fd, buffer, 1) <= 0)
+	if(read(fd,buffer,1) <= 0)
 	{
 		close(fd);
-		return (0);
+		return(0);
 	}
 	close(fd);
-	return (1);
+	return(1);
 }
 
 int	check_file(char *filename)
@@ -112,7 +112,7 @@ int	check_file(char *filename)
 	char	*s;
 	int		i;
 
-	s = malloc(5);
+	s = gar_coll(5,'a');
 	if (!s)
 		return (0);
 	c = ft_strlen(filename) - 4;
@@ -125,10 +125,8 @@ int	check_file(char *filename)
 	s[i] = '\0';
 	if (ft_strcmp(s, ".cub"))
 	{
-		free(s);
 		return (0);
 	}
-	free(s);
 	if (!count_dots(filename))
 		return (0);
 	if (!open_file(filename))
@@ -144,7 +142,7 @@ char	*get_word(char *s)
 	i = 0;
 	while (s[i] && s[i] != ' ' && s[i] != '\t' && s[i] != '\n')
 		i++;
-	r = malloc(i + 1);
+	r = gar_coll(i + 1,'a');
 	if (!r)
 		return (NULL);
 	i = 0;
@@ -165,7 +163,7 @@ char	*ft_strdup(char *s)
 
 	i = 0;
 	l = ft_strlen(s);
-	r = (char *)malloc((l + 1) * sizeof(char));
+	r = gar_coll((l + 1) * sizeof(char),'a');
 	if (!r)
 	{
 		return (NULL);
@@ -248,7 +246,7 @@ char	*trim_line(char *line)
 			|| line[end] == '\n'))
 		end--;
 	len = end - start + 1;
-	r = malloc(len + 1);
+	r = gar_coll(len + 1,'a');
 	if (!r)
 		return (NULL);
 	end = 0;
@@ -277,7 +275,7 @@ int	is_num(char *num)
 	return (1);
 }
 
-int	check_color(char *color)
+int	check_color(char *color,int *value)
 {
 	char	**colors;
 	char *color_trimmed;
@@ -296,10 +294,10 @@ int	check_color(char *color)
 		rgb[i] = ft_atoi(color_trimmed);
 		if(rgb[i] < 0 || rgb[i] > 255)
 			return(0);
-		free(color_trimmed);
 		i++;
 	}
 	//here i have to store the color
+	*value = ((rgb[0] << 16) | (rgb[1] << 8) | rgb[2] );
 	return (1);
 }
 
@@ -311,7 +309,7 @@ char	**add_line_to_map(int *height, char *line, char **map)
 	char	**tmp;
 	int		i;
 
-	tmp = malloc(sizeof(char *) * (*height + 2));
+	tmp = gar_coll(sizeof(char *) * (*height + 2),'a');
 	if (!tmp)
 		return (NULL);
 	i = 0;
@@ -322,7 +320,6 @@ char	**add_line_to_map(int *height, char *line, char **map)
 	}
 	tmp[*height] = ft_strdup(line);
 	tmp[*height + 1] = NULL;
-	free(map);
 	(*height)++;
 	return (tmp);
 }
@@ -369,13 +366,13 @@ int	handel_directions_colors(char *r, char *path, t_check *check,
 	}
 	else if (!ft_strcmp(r, "F"))
 	{
-		if (check->f == 1 || !check_color(path))
+		if (check->f == 1 || !check_color(path,&map_config->f))
 			return (0);
 		check->f = 1;
 	}
 	else if (!ft_strcmp(r, "C"))
 	{
-		if (check->c == 1 || !check_color(path))
+		if (check->c == 1 || !check_color(path,&map_config->c))
 			return (0);
 		check->c = 1;
 	}
@@ -406,14 +403,14 @@ int check_map(int fd, t_map_config *map_config)
 	while(line = get_next_line(fd))
 	{
 		trimm = trim_line(line);
-		free(line);
+		
 		if(!trimm)
 			continue;
 		if(!trimm[0])
 		{
 			if(start_map)
 				end_map = 1;
-			free(trimm);
+			
 			continue;
 		}
 		if(end_map)
@@ -421,7 +418,7 @@ int check_map(int fd, t_map_config *map_config)
 		r = get_word(trimm);
 		if(!r)
 		{
-			free(trimm);
+			
 			continue;
 		}
 		if(!ft_strcmp(r,"NO") || !ft_strcmp(r,"SO") ||!ft_strcmp(r,"EA")
@@ -432,7 +429,7 @@ int check_map(int fd, t_map_config *map_config)
 				path = get_path(trimm);
 				if(!path || !handel_directions_colors(r,path,&check,map_config))
 					return(0);
-				free(path);
+				
 			}
 		else if(trimm[0] == '1' || trimm[0] == '0')
 		{
@@ -440,8 +437,7 @@ int check_map(int fd, t_map_config *map_config)
 			if(!handel_map(trimm,map_config))
 				return(0);
 		}
-		free(trimm);
-		free(r);
+		
 	}
 	if(!check.no || !check.so || !check.we || !check.ea ||
 		!check.f || !check.c)
@@ -506,7 +502,6 @@ int check_mini_map(t_map_config *map_config)
 		return(1);
 }
 
-#include <stdio.h>
 
 
 void print_map(t_map_config *map_config)
@@ -584,6 +579,7 @@ int	main(int argc, char **argv)
 	{
 		print_str("Error: Invalid map configuration.\n");
 		// Add cleanup function for allocated memory here
+		gar_coll(0,'f');
 		close(fd);
 		return (1);
 	}
@@ -592,12 +588,14 @@ int	main(int argc, char **argv)
 	if (!check_mini_map(&map_config))
 	{
 		print_str("Error: Mini-map is not valid (not closed or invalid chars).\n");
+		gar_coll(0,'f');
 		// Add cleanup function for allocated memory here
 		close(fd);
 		return (1);
 	}
 	print_map(&map_config);
 	print_str("Mini-map validation passed.\n");
+	gar_coll(0,'f');
 	close(fd);
 	// Add cleanup function for all allocated memory here before exiting
 	return (0);

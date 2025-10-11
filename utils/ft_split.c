@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/05 14:18:59 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/05 15:09:25 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/11 18:33:49 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ char	*ft_substr(char *s, int start, int len)
 		slen = ft_strlen(s) - start;
 	else
 		slen = len;
-	r = (char *)malloc((slen + 1) * sizeof(char));
+	r = gar_coll((slen + 1) * sizeof(char),'a');
 	if (!r)
 		return (NULL);
 	i = 0;
@@ -100,7 +100,7 @@ char	**ft_split(char *s, char c)
 
 	if (!s)
 		return (NULL);
-	r = (char **)malloc((count(s, c) + 1) * sizeof(char *));
+	r = gar_coll((count(s, c) + 1) * sizeof(char *),'a');
 	if (!r)
 		return (NULL);
 	return (copy(s, c, r));
