@@ -1,11 +1,11 @@
 CC = cc 
-CFLAGS = -Wall -Werror -Wextra
-MLX_FLAGS = -lmlx -framework OpenGL -framework AppKit -fsanitize=address
+# CFLAGS = -Wall -Werror -Wextra
+MLX_FLAGS = -lmlx -framework OpenGL -framework AppKit 
 
 NAME = cub3D 
-HEADER = cub3d.h 
+HEADER = cube.h 
 
-SRCS = main.c
+SRCS = main.c movemets.c ray.c
 OBJS = $(SRCS:.c=.o)
 
 all:$(NAME)

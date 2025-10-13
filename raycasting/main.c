@@ -6,11 +6,11 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 18:39:46 by nrais             #+#    #+#             */
-/*   Updated: 2025/10/12 21:18:53 by nrais            ###   ########.fr       */
+/*   Updated: 2025/10/13 02:18:18 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <cub3d.h>
+#include <cube.h>
 
 static void	ft_error(void *value)
 {
@@ -28,17 +28,21 @@ void init_window(t_data *data)
     ft_error(data->img);
     data->addr = mlx_get_data_addr(data->img, &data->bpp, &data->line_size, &data->endian);
     ft_error(data->addr);
+    mlx_key_hook(data->window, key_hook, data);
+    mlx_hook(data->window, CLOSE_BUTTON, 0, close_window, data);
     //keyhooks & mouehooks
 }
-void init_player(t_map_config *pos)
+void init_player(t_player *player)
 {
-    pos->x = 400;
-    pos->y = 300;
-    pos->direction = 'N';
-    
-    
+    player->x = 4.5;  // middle of map cell
+    player->y = 4.5;
+    player->dir_x = 0;
+    player->dir_y = -1;  // facing up
+    player->plane_x = 0.66; // 66° FOV
+    player->plane_y = 0;
 }
-void render(t_data *data, int x, int y, int color)
+
+void pixel_put(t_data *data, int x, int y, int color)
 {
     char *dst;
     
@@ -46,25 +50,73 @@ void render(t_data *data, int x, int y, int color)
         return ;
     dst = data->addr + (y * data->line_size + x *(data->bpp /8));
     *(unsigned int *)dst = color;
-
 }
-void display(t_map_config *map, t_data *data)
+
+void	background(t_data *data)
 {
+	int x, y;
+
+	y = 0;
+	while (y < HEIGHT)
+	{
+		x = 0;
+		while (x < WIDTH)
+		{
+			if (y < HEIGHT / 2)
+				pixel_put(data, x, y, 0x87CEEB); // sky
+			else
+				pixel_put(data, x, y, 0x228B22); // floor
+			x++;
+		}
+		y++;
+	}
+}
+
+void	draw_vertical_line(t_data *data, int x, int start, int end, int color)
+{
+	int y;
+
+	if (start < 0) start = 0;
+	if (end >= HEIGHT) end = HEIGHT - 1;
+
+	y = start;
+	while (y <= end)
+	{
+		pixel_put(data, x, y, color);
+		y++;
+	}
+}
+
+void	render_frame(t_data *data)
+{
+	int x = 450;
+    //draw background
+	background(data);
+    //raycast , calculate dik distance , n3tiha l draw a vertical line
+    draw_vertical_line(data, x, 200, 500, 0xFF0000);
+	mlx_put_image_to_window(data->mlx, data->window, data->img, 0, 0);
+}
+
+
+void display(t_player *player, t_data *data)
+{
+        //init data needed for the game
     init_window(data);
-    init_player(map);
+    init_player(player);
+    //init_map();
     
-//    render(data, map->x, map->y, 0xFF0000);
-//    mlx_put_image_to_window(data->mlx, data->window, data->img, map->x, map->y);
+        //draw frames (background , rays etc)
+    render_frame(data);
     mlx_loop(data->mlx);
 }
 int main(int ac, char **av)
 {
     (void)ac;
     (void)av;
-    t_map_config map;
+    t_player player;
     t_data data;
     // parcing();
-    display(&map, &data);
+    display(&player, &data);
     return 0;
     
 }
