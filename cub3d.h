@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/11 18:15:03 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/13 12:14:33 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,10 +55,42 @@ typedef struct s_check
 	int			c;
 }				t_check;
 
-char			*get_next_line(int fd);
-char			*ft_strdup(char *s);
-char			**ft_split(char *s, char c);
+// libft
 int				ft_strlen(char *s);
+int				ft_strcmp(char *s1, char *s2);
+void			print_str(char *s);
+char			*ft_strdup(char *s);
+int				ft_atoi(char *str);
+char			*trim_line(char *line);
+int				is_num(char *num);
+char			**ft_split(char *s, char c);
+
+// parsing utils
+int				count_dots(char *filename);
+int				open_file(char *filename);
+int				check_file(char *filename);
+char			*get_word(char *s);
+char			*get_path(char *line);
+int				check_map(int fd, t_map_config *map_config);
+int				is_map_char(char c);
+int				check_in_map(t_map_config *map_config, int i, int j, int len);
+int				check_mini_map(t_map_config *map_config);
+int				check_mini_map1(t_map_config *map_config, int i,
+					int *count_players, int len);
+int				check_path(char *path);
+int				check_color(char *color, int *value);
+char			**add_line_to_map(int *height, char *line, char **map);
+int				handel_map(char *line, t_map_config *map_config);
+int				handel_map(char *line, t_map_config *map_config);
+int				handel_directions_colors1(char *r, char *path, t_check *check,
+					t_map_config *map_config);
+int				handel_directions_colors(char *r, char *path, t_check *check,
+					t_map_config *map_config);
+int				line_parser(t_check *check, char *trimm,
+					t_map_config *map_config, int *start_end);
+void			initialize(t_check *check, int *start_end);
+
+char			*get_next_line(int fd);
 void			*gar_coll(int size, char flag);
 
 #endif

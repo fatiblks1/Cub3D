@@ -5,24 +5,6 @@
 # define BUFFER_SIZE 1337
 #endif
 
-// char *ft_strdup(char *str)
-// {
-//     int i;
-//     char *new;
-
-//     i = 0;
-//     new = (char *)malloc(i + 1);
-//     if (!new)
-//         return (NULL);
-//     while (str[i])
-//     {
-//         new[i] = str[i];
-//         i++;
-//     }
-//     new[i] = '\0';
-//     return (new);
-// }
-
 char	*get_next_line(int fd)
 {
 	int			i;
