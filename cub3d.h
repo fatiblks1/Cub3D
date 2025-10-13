@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/13 12:14:33 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/13 19:50:19 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,8 @@ int				ft_atoi(char *str);
 char			*trim_line(char *line);
 int				is_num(char *num);
 char			**ft_split(char *s, char c);
+void	*ft_memset(void *pointer, int value, int count);
+void	*ft_memcpy(void *dest, void *src, int n);
 
 // parsing utils
 int				count_dots(char *filename);

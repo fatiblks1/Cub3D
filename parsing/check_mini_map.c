@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 13:57:22 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/13 15:42:57 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/13 19:51:48 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,51 @@ int	is_map_char(char c)
 	return (0);
 }
 
+
+
+void	rectangle_map(t_map_config *map_config)
+{
+    int i;
+    int max_width;
+    char *new_line;
+    int current_len;
+
+    // 1. Find Max Width
+    max_width = 0;
+    i = 0;
+    while (i < map_config->height)
+    {
+        current_len = ft_strlen(map_config->map[i]);
+        if (current_len > max_width)
+            max_width = current_len;
+        i++;
+    }
+    
+    // Store max_width if your struct needs it (optional)
+    // map_config->width = max_width; 
+
+    // 2. Iterate and Pad
+    i = 0;
+    while (i < map_config->height)
+    {
+        current_len = ft_strlen(map_config->map[i]);
+        if (current_len < max_width)
+        {
+            // Allocate new line: max_width chars + 1 for null terminator
+            new_line = gar_coll(max_width + 1,'a'); 
+            
+            // Copy original content and pad with spaces
+            ft_memcpy(new_line, map_config->map[i], current_len);
+            ft_memset(new_line + current_len, ' ', max_width - current_len);
+            new_line[max_width] = '\0';
+
+            // Replace the old line pointer
+            map_config->map[i] = new_line;
+        }
+        i++;
+    }
+}
+
 int	check_in_map(t_map_config *map_config, int i, int j, int len)
 {
 	if (map_config->map[i][j] == '0' || map_config->map[i][j] == 'N'
@@ -28,6 +73,8 @@ int	check_in_map(t_map_config *map_config, int i, int j, int len)
 	{
 		if (i == 0 || i == map_config->height - 1 || j == 0 || j == len - 1)
 			return (0);
+		//here i have to rectangle the map by adding the spaces by first i have to check if the mape is surounded by 1
+		rectangle_map(map_config);
 		if (map_config->map[i - 1][j] == ' ' || map_config->map[i + 1][j] == ' '
 			|| map_config->map[i][j + 1] == ' ' || map_config->map[i][j
 			- 1] == ' ')
