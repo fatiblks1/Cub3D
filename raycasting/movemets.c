@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 02:03:07 by nrais             #+#    #+#             */
-/*   Updated: 2025/10/13 02:17:39 by nrais            ###   ########.fr       */
+/*   Updated: 2025/10/18 18:03:36 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,11 +36,11 @@ int	key_hook(int keycode, t_data *data)
     else if (keycode == RIGHT)
 		close_window(data);
 	mlx_clear_window(data->mlx, data->window);
-	render(*data);
+	//render(*data);
         return (0);
 }
 
-int	mouse_hook(int button, int x, int y, t_data *data)
-{
-  //bonus  
-}
+// int	mouse_hook(int button, int x, int y, t_data *data)
+// {
+//   //bonus  
+// }

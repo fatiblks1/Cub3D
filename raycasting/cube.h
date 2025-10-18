@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 18:30:33 by nrais             #+#    #+#             */
-/*   Updated: 2025/10/13 02:20:12 by nrais            ###   ########.fr       */
+/*   Updated: 2025/10/18 18:13:12 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,23 +100,23 @@ typedef struct s_data
 } t_data;
 
 //hadi dyal raycast
-typedef struct s_ray
-{
-	double	camera_x;
-	double	ray_dir_x;
-	double	ray_dir_y;
-	int		map_x;
-	int		map_y;
-	double	side_dist_x;
-	double	side_dist_y;
-	double	delta_dist_x;
-	double	delta_dist_y;
-	double	perp_wall_dist;
-	int		step_x;
-	int		step_y;
-	int		hit;
-	int		side;
-}	t_ray;
+// typedef struct s_ray
+// {
+// 	double	camera_x;
+// 	double	ray_dir_x;
+// 	double	ray_dir_y;
+// 	int		map_x;
+// 	int		map_y;
+// 	double	side_dist_x;
+// 	double	side_dist_y;
+// 	double	delta_dist_x;
+// 	double	delta_dist_y;
+// 	double	perp_wall_dist;
+// 	int		step_x;
+// 	int		step_y;
+// 	int		hit;
+// 	int		side;
+// }	t_ray;
 
 //FUNCTIONS
 int	key_hook(int keycode, t_data *data);
