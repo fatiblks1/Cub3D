@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 
 #include "cub3d.h"
-
+//print the map config
 void	print_map(t_map_config *map_config)
 {
 	int	i;
