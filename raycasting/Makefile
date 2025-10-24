@@ -5,7 +5,7 @@ MLX_FLAGS = -lmlx -framework OpenGL -framework AppKit
 NAME = cub3D 
 HEADER = cube.h 
 
-SRCS = main.c movemets.c ray.c
+SRCS = main.c movemets.c ray.c minimap.c
 OBJS = $(SRCS:.c=.o)
 
 all:$(NAME)

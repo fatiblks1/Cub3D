@@ -6,10 +6,11 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/12 23:07:17 by nrais             #+#    #+#             */
-/*   Updated: 2025/10/13 02:02:58 by nrais            ###   ########.fr       */
+/*   Updated: 2025/10/24 02:43:14 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <cube.h>
+#include "cube.h"
+
 
 //render frame / cast rays

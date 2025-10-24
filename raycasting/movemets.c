@@ -6,11 +6,11 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 02:03:07 by nrais             #+#    #+#             */
-/*   Updated: 2025/10/18 18:03:36 by nrais            ###   ########.fr       */
+/*   Updated: 2025/10/24 02:16:30 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <cube.h>
+#include "cube.h"
 
 int	close_window(t_data *data)
 {

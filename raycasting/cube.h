@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 18:30:33 by nrais             #+#    #+#             */
-/*   Updated: 2025/10/18 18:13:12 by nrais            ###   ########.fr       */
+/*   Updated: 2025/10/24 02:47:56 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,4 +121,6 @@ typedef struct s_data
 //FUNCTIONS
 int	key_hook(int keycode, t_data *data);
 int	close_window(t_data *data);
+void pixel_put(t_data *data, int x, int y, int color);
+void minimap(t_data *data);
 #endif
