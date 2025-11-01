@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 02:03:07 by nrais             #+#    #+#             */
-/*   Updated: 2025/10/24 02:16:30 by nrais            ###   ########.fr       */
+/*   Updated: 2025/11/01 00:40:03 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,12 +30,12 @@ int	key_hook(int keycode, t_data *data)
     else if (keycode == LEFT)
 		close_window(data);
     else if (keycode == RIGHT)
-		close_window(data);
+		data->player.x += 1;
     else if (keycode == RIGHT)
 		close_window(data);
     else if (keycode == RIGHT)
 		close_window(data);
-	mlx_clear_window(data->mlx, data->window);
+	// mlx_clear_window(data->mlx, data->window);
 	//render(*data);
         return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 18:39:46 by nrais             #+#    #+#             */
-/*   Updated: 2025/10/24 02:49:22 by nrais            ###   ########.fr       */
+/*   Updated: 2025/11/01 03:25:29 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,11 @@ static void	ft_error(void *value)
 void init_window(t_data *data)
 {
     static char *map[] = {
-        "111111",
-        "100001",
-        "101001",
-        "100001",
-        "111111",
+        "11111111",
+        "10010001",
+        "10001001",
+        "10000101",
+        "11111111",
         NULL
     };
     data->mlx = mlx_init();
@@ -41,14 +41,14 @@ void init_window(t_data *data)
     mlx_hook(data->window, CLOSE_BUTTON, 0, close_window, data);
     //keyhooks & mouehooks
 }
-void init_player(t_player *player)
+void init_player(t_data *data, t_player *player)
 {
-    player->x = 4.5;  // middle of map cell
-    player->y = 4.5;
-    player->dir_x = 0;
-    player->dir_y = -1;  // facing up
-    player->plane_x = 0.66; // 66° FOV
-    player->plane_y = 0;
+    data->player.x = 3;  // middle of map cell scale hwa 10 pixels per cell
+    data->player.y = 3;
+    data->player.dir_x = 0;
+    data->player.dir_y = 0;  // east or roght
+    data->player.plane_x = 0.66; // 66° FOV
+    data->player.plane_y = 0;
 }
 
 void pixel_put(t_data *data, int x, int y, int color)
@@ -81,44 +81,21 @@ void	background(t_data *data)
 	}
 }
 
-void	draw_vertical_line(t_data *data, int x, int start, int end, int color)
-{
-	int y;
-
-	if (start < 0) start = 0;
-	if (end >= HEIGHT) end = HEIGHT - 1;
-
-	y = start;
-	while (y <= end)
-	{
-		pixel_put(data, x, y, color);
-		y++;
-	}
-}
-
-void draw_player(t_data *data)
-{
-	int px = (int)(data->player.x * 10);
-	int py = (int)(data->player.y * 10);
-	pixel_put(data, px, py, 0xFF0F00);
-}
 
 void	render_frame(t_data *data)
 {
 	background(data);
-    // draw_player(data);
     minimap(data);
     //raycast , calculate dik distance , n3tiha l draw a vertical line
-    // draw_vertical_line(data, x, 200, 500, 0xFF0000);
 	mlx_put_image_to_window(data->mlx, data->window, data->img, 0, 0);
 }
 
 
 void display(t_player *player, t_data *data)
 {
-        //init data needed for the game
+      //init data needed for the game
     init_window(data);
-    init_player(player);
+    init_player(data, player);
     //init_map();
     
         //draw frames (background , rays etc)

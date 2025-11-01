@@ -6,11 +6,18 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/24 02:40:48 by nrais             #+#    #+#             */
-/*   Updated: 2025/10/24 02:47:19 by nrais            ###   ########.fr       */
+/*   Updated: 2025/11/01 03:26:18 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cube.h"
+
+void draw_player(t_data *data)
+{
+	int px = (int)(data->player.x * 10);
+	int py = (int)(data->player.y * 10);
+	pixel_put(data, px, py, 0x000000);
+}
 
 void bresenham_algo(t_data *data, int x0, int y0, int x1, int y1, int color)
 {
@@ -39,23 +46,37 @@ void bresenham_algo(t_data *data, int x0, int y0, int x1, int y1, int color)
 	}
 }
 
-void cast_rays(t_data *data)
+void cast_rays(t_data *data) //problem : walls not properly detected
 {
-	double ray_angle = -0.5; // -30 degrees
-	while (ray_angle < 0.5)  // +30 degrees
+	double ray_angle = -0.5;
+	
+	while (ray_angle < 0.5)
 	{
+		// double angle = ray_angle + atan2(data->player.dir_y, data->player.dir_x); //atan2(dirx, diry) gives the direction in radians example atanc2(1, 0) => is east 
 		double ray_x = data->player.x;
 		double ray_y = data->player.y;
-
+		if(ray_y < 0 || ray_x < 0 )
+			break; 
+		// puts("ss");
+		// while(1)
+		// {
+		// 	int map_x =(int)(ray_x + cos(angle) * 0.1);
+		// 	int map_y =(int)(ray_y + sin(angle) * 0.1);
+		// 	if(data->map[map_x][map_y] == '1')
+		// 		break;
+		// 	ray_x += cos(angle) *0.1;
+		// 	ray_y += sin(angle) *0.1;
+		// }
 		while (data->map[(int)ray_y][(int)ray_x] != '1')
 		{
-			ray_x += cos(ray_angle + atan2(data->player.dir_y, data->player.dir_x)) * 0.1;
-			ray_y += sin(ray_angle + atan2(data->player.dir_y, data->player.dir_x)) * 0.1;
+			ray_x += cos(ray_angle + atan2(data->player.dir_y, data->player.dir_x)) * 0.01;// 0.01 stands for the step ya3ni chhllh mabin ray o the next wall 
+			ray_y += sin(ray_angle + atan2(data->player.dir_y, data->player.dir_x)) * 0.01;
 		}
-		bresenham_algo(data, data->player.x * 10, data->player.y * 10, ray_x * 10, ray_y * 10, 0xFF0000);
-		ray_angle += 0.05;
+		bresenham_algo(data, data->player.x * 10, data->player.y * 10, ray_x * 20, ray_y *20 , 0x00008B);
+		ray_angle += 0.005;//bcchal knzid before the next ray is cast
 	}
 }
+
 void minimap(t_data *data)
 {
     int x;
@@ -89,6 +110,7 @@ void minimap(t_data *data)
         }
         y++;
     }
+	draw_player(data);
     cast_rays(data);
 }
 
