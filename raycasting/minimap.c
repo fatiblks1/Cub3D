@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/24 02:40:48 by nrais             #+#    #+#             */
-/*   Updated: 2025/11/01 03:26:18 by nrais            ###   ########.fr       */
+/*   Updated: 2025/11/02 00:34:57 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,16 @@ void bresenham_algo(t_data *data, int x0, int y0, int x1, int y1, int color)
 {
 	int dx = abs(x1 - x0);
 	int dy = abs(y1 - y0);
-	int sx = (x0 < x1) ? 1 : -1;
-	int sy = (y0 < y1) ? 1 : -1;
+	int sx ;
+	if (x0 < x1)
+		sx =  1 ;
+	else 
+		sx = -1;
+	int sy ;
+	if (y0 < y1) 
+		sy = 1 ;
+	else 
+		sy = -1;
 	int err = dx - dy;
 
 	while (1)
@@ -46,7 +54,7 @@ void bresenham_algo(t_data *data, int x0, int y0, int x1, int y1, int color)
 	}
 }
 
-void cast_rays(t_data *data) //problem : walls not properly detected
+void cast_rays(t_data *data) //problem : walls not properly detected in a certain range
 {
 	double ray_angle = -0.5;
 	

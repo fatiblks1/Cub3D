@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 18:39:46 by nrais             #+#    #+#             */
-/*   Updated: 2025/11/01 03:25:29 by nrais            ###   ########.fr       */
+/*   Updated: 2025/11/02 00:49:09 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,8 @@ void init_window(t_data *data)
 {
     static char *map[] = {
         "11111111",
-        "10010001",
-        "10001001",
+        "10000001",
+        "10000101",
         "10000101",
         "11111111",
         NULL
@@ -45,8 +45,8 @@ void init_player(t_data *data, t_player *player)
 {
     data->player.x = 3;  // middle of map cell scale hwa 10 pixels per cell
     data->player.y = 3;
-    data->player.dir_x = 0;
-    data->player.dir_y = 0;  // east or roght
+    data->player.dir_x = 1;
+    data->player.dir_y = 0;
     data->player.plane_x = 0.66; // 66° FOV
     data->player.plane_y = 0;
 }
@@ -86,7 +86,7 @@ void	render_frame(t_data *data)
 {
 	background(data);
     minimap(data);
-    //raycast , calculate dik distance , n3tiha l draw a vertical line
+    rays_3d(data);//raycast , calculate dik distance , n3tiha l draw a vertical line
 	mlx_put_image_to_window(data->mlx, data->window, data->img, 0, 0);
 }
 
@@ -98,7 +98,7 @@ void display(t_player *player, t_data *data)
     init_player(data, player);
     //init_map();
     
-        //draw frames (background , rays etc)
+      //draw frames (background , rays etc)
     render_frame(data);
     mlx_loop(data->mlx);
 }
