@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
+/*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/10 18:39:46 by nrais             #+#    #+#             */
-/*   Updated: 2025/11/02 00:49:09 by nrais            ###   ########.fr       */
+/*   Created: 2025/11/22 06:13:07 by nrais             #+#    #+#             */
+/*   Updated: 2025/11/22 06:13:42 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,11 +21,12 @@ static void	ft_error(void *value)
 void init_window(t_data *data)
 {
     static char *map[] = {
-        "11111111",
-        "10000001",
-        "10000101",
-        "10000101",
-        "11111111",
+        "111111111111111111",
+        "100000010000010101",
+        "100000000100010001",
+        "100111001100000001",
+        "100111001100010001",
+        "111111111111111111",
         NULL
     };
     data->mlx = mlx_init();
@@ -37,18 +38,21 @@ void init_window(t_data *data)
     data->addr = mlx_get_data_addr(data->img, &data->bpp, &data->line_size, &data->endian);
     ft_error(data->addr);
     data->map = map;
-    mlx_key_hook(data->window, key_hook, data);
+    mlx_hook(data->window, 2, 1L << 0, key_hook, data);   // KeyPress
+    mlx_hook(data->window, 3, 1L << 1, key_released, data);             
     mlx_hook(data->window, CLOSE_BUTTON, 0, close_window, data);
     //keyhooks & mouehooks
 }
+
 void init_player(t_data *data, t_player *player)
 {
-    data->player.x = 3;  // middle of map cell scale hwa 10 pixels per cell
+    data->player.x = 5;  // middle of map cell scale hwa 10 pixels per cell
     data->player.y = 3;
-    data->player.dir_x = 1;
-    data->player.dir_y = 0;
-    data->player.plane_x = 0.66; // 66° FOV
-    data->player.plane_y = 0;
+    data->player.dir_x = 0; //-1 lest +1 right  walk 
+    data->player.dir_y = 0; // same shit        turn
+    data->player.rotationAngle = M_PI / 2; //direction  
+    data->player.speed = 0.05;
+    data->player.rotSpeed = 3 * (M_PI / 180);//3 degrees per frame
 }
 
 void pixel_put(t_data *data, int x, int y, int color)
@@ -59,57 +63,4 @@ void pixel_put(t_data *data, int x, int y, int color)
         return ;
     dst = data->addr + (y * data->line_size + x *(data->bpp /8));
     *(unsigned int *)dst = color;
-}
-
-void	background(t_data *data)
-{
-	int x, y;
-
-	y = 0;
-	while (y < HEIGHT)
-	{
-		x = 0;
-		while (x < WIDTH)
-		{
-			if (y < HEIGHT / 2)
-				pixel_put(data, x, y, 0x87CEEB); // sky
-			else
-				pixel_put(data, x, y, 0x228B22); // floor
-			x++;
-		}
-		y++;
-	}
-}
-
-
-void	render_frame(t_data *data)
-{
-	background(data);
-    minimap(data);
-    rays_3d(data);//raycast , calculate dik distance , n3tiha l draw a vertical line
-	mlx_put_image_to_window(data->mlx, data->window, data->img, 0, 0);
-}
-
-
-void display(t_player *player, t_data *data)
-{
-      //init data needed for the game
-    init_window(data);
-    init_player(data, player);
-    //init_map();
-    
-      //draw frames (background , rays etc)
-    render_frame(data);
-    mlx_loop(data->mlx);
-}
-int main(int ac, char **av)
-{
-    (void)ac;
-    (void)av;
-    t_player player;
-    t_data data;
-    // parcing();
-    display(&player, &data);
-    return 0;
-    
 }
