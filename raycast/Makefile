@@ -6,7 +6,7 @@ MLX_FLAGS = -lmlx -framework OpenGL -framework AppKit  -fsanitize=address
 NAME = cub3D 
 HEADER = cube.h 
 
-SRCS = main.c movemets.c  map.c init.c
+SRCS = main.c movemets.c  map.c init.c walls.c
 OBJS = $(SRCS:.c=.o)
 
 all:$(NAME)

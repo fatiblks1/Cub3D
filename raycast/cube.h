@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 18:30:33 by nrais             #+#    #+#             */
-/*   Updated: 2025/11/22 06:14:50 by nrais            ###   ########.fr       */
+/*   Updated: 2025/11/25 20:41:17 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,9 +33,6 @@
 #define BACK  125
 #define LEFT 123
 #define RIGHT 124
-//FOV
-#define LOOK_LEFT 37
-#define LOOK_RIGHT 39
 
 #define FOV (M_PI / 3)
 
@@ -69,6 +66,12 @@ typedef struct s_player
    double rotationAngle;    
    
 } t_player;
+
+typedef struct s_point 
+{
+     double x;
+     double y;   
+} t_point;
 
 typedef struct s_rays
 {
@@ -104,5 +107,6 @@ void display_map(t_data *data);
 void init_window(t_data *data);
 void init_player(t_data *data, t_player *player);
 void pixel_put(t_data *data, int x, int y, int color);
+double normalize_angle( double angle);
 // void rays_3d(t_data *data);
 #endif

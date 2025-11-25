@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 04:11:58 by nrais             #+#    #+#             */
-/*   Updated: 2025/11/22 06:11:06 by nrais            ###   ########.fr       */
+/*   Updated: 2025/11/25 20:45:38 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,11 +63,12 @@ void draw_player(t_data *data, int xc, int yc, int r, int color)
 		y++;
     }
 }
-void single_ray(t_data *data ,double ray_angle)
+t_point  single_ray(t_data *data ,double ray_angle)
 {   
     double ray_x = data->player.x; 
     double ray_y = data->player.y;
     double step = 0.05;
+    t_point hit;
     
     while(data->map[(int)ray_y][(int)ray_x] != '1')
     {
@@ -78,20 +79,30 @@ void single_ray(t_data *data ,double ray_angle)
     int py = data->player.y * CELL;
     int dx = ray_x *CELL;
     int dy = ray_y *CELL;// hdchi kaml scalling
+    hit.x = ray_x *CELL;
+    hit.y = ray_y *CELL;
     bresenham_algo(data, px, py, dx, dy,  0x00008B);
+    return(hit);
 }
+
 void cast_all_rays(t_data *data)
 {
     double start = data->player.rotationAngle - ( FOV  / 2);
     double step = FOV / WIDTH;
     double ray_angle;
+    t_point hit;
     int i =0;
     
     while( i < WIDTH)
     {
         ray_angle = start + i * step ;
-        single_ray(data, ray_angle);
-        //store ray in strcut 
+        hit = single_ray(data, ray_angle);
+        //store ray in strcut
+        data->rays[i].angle = normalize_angle(ray_angle);
+        data->rays[i].hitX= hit.x;
+        data->rays[i].hitY= hit.y;
+        data->rays[i].distance= sqrt(pow(hit.x - data->player.x *CELL, 2) + pow(hit.y - data->player.y * CELL , 2));
+        printf("%f\n", data->rays[i].angle);
         i++;
     }
 }
