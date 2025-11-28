@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 04:11:58 by nrais             #+#    #+#             */
-/*   Updated: 2025/11/25 20:45:38 by nrais            ###   ########.fr       */
+/*   Updated: 2025/11/28 17:38:24 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,16 +93,16 @@ void cast_all_rays(t_data *data)
     t_point hit;
     int i =0;
     
-    while( i < WIDTH)
+    while( i < WIDTH )
     {
         ray_angle = start + i * step ;
         hit = single_ray(data, ray_angle);
-        //store ray in strcut
-        data->rays[i].angle = normalize_angle(ray_angle);
+        data->rays[i].angle = ray_angle;
         data->rays[i].hitX= hit.x;
         data->rays[i].hitY= hit.y;
         data->rays[i].distance= sqrt(pow(hit.x - data->player.x *CELL, 2) + pow(hit.y - data->player.y * CELL , 2));
-        printf("%f\n", data->rays[i].angle);
+        data->rays[i].side = wall_orientation(data, i);
+        // printf("%f\n", data->rays[i].angle);
         i++;
     }
 }

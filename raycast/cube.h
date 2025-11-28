@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 18:30:33 by nrais             #+#    #+#             */
-/*   Updated: 2025/11/25 20:41:17 by nrais            ###   ########.fr       */
+/*   Updated: 2025/11/28 17:30:47 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,10 @@
 #include <unistd.h>
 #include <stdio.h>
 
-#define WIDTH 800
-#define HEIGHT 600
-#define CELL 40
 #define TITLE "cub3D" 
+#define WIDTH 1400
+#define HEIGHT 1000
+#define CELL 25
 
 #define ESC 53
 #define CLOSE_BUTTON 17
@@ -34,7 +34,7 @@
 #define LEFT 123
 #define RIGHT 124
 
-#define FOV (M_PI / 3)
+#define FOV (M_PI / 6 )
 
 
 //struct//
@@ -69,9 +69,10 @@ typedef struct s_player
 
 typedef struct s_point 
 {
-     double x;
-     double y;   
+    double x;
+    double y;   
 } t_point;
+
 
 typedef struct s_rays
 {
@@ -79,6 +80,7 @@ typedef struct s_rays
     double distance;
     double hitX;
     double hitY;
+    char side;
 } t_rays;
 
 //mlx data 
@@ -105,8 +107,11 @@ int	close_window(t_data *data);
 void pixel_put(t_data *data, int x, int y, int color);
 void display_map(t_data *data);
 void init_window(t_data *data);
-void init_player(t_data *data, t_player *player);
+void init_player(t_data *data);
 void pixel_put(t_data *data, int x, int y, int color);
-double normalize_angle( double angle);
+double normalize_angle( double angle);//might not need
+char wall_orientation(t_data *data, int i);
+void	background(t_data *data);
+void render_wall(t_data *data);
 // void rays_3d(t_data *data);
 #endif

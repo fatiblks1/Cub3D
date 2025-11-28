@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 06:13:07 by nrais             #+#    #+#             */
-/*   Updated: 2025/11/22 06:13:42 by nrais            ###   ########.fr       */
+/*   Updated: 2025/11/28 17:00:03 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,16 @@ static void	ft_error(void *value)
 void init_window(t_data *data)
 {
     static char *map[] = {
-        "111111111111111111",
-        "100000010000010101",
-        "100000000100010001",
-        "100111001100000001",
-        "100111001100010001",
-        "111111111111111111",
+        "1111111111111111111",
+        "1001001001001000001",
+        "1011000001000001001",
+        "1001001001111101111",
+        "1001111000001001001",
+        "1000000000000001001",
+        "1001111111111001001",
+        "1111000000000001011",
+        "1000000001000000001",
+        "1111111111111111111",
         NULL
     };
     data->mlx = mlx_init();
@@ -44,15 +48,15 @@ void init_window(t_data *data)
     //keyhooks & mouehooks
 }
 
-void init_player(t_data *data, t_player *player)
+void init_player(t_data *data)
 {
-    data->player.x = 5;  // middle of map cell scale hwa 10 pixels per cell
+    data->player.x = 1;
     data->player.y = 3;
     data->player.dir_x = 0; //-1 lest +1 right  walk 
     data->player.dir_y = 0; // same shit        turn
     data->player.rotationAngle = M_PI / 2; //direction  
     data->player.speed = 0.05;
-    data->player.rotSpeed = 3 * (M_PI / 180);//3 degrees per frame
+    data->player.rotSpeed = (M_PI / 180);//3 degrees per frame
 }
 
 void pixel_put(t_data *data, int x, int y, int color)
