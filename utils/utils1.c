@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 12:02:28 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/13 14:09:58 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/10/13 19:50:10 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,4 +93,37 @@ void	initialize(t_check *check, int *start_end)
 	check->ea = 0;
 	check->f = 0;
 	check->c = 0;
+}
+
+
+void	*ft_memset(void *pointer, int value, int count)
+{
+	int	i;
+
+	i = 0;
+	while (i < count)
+	{
+		((unsigned char *)pointer)[i] = (unsigned char)value;
+		i++;
+	}
+	return (pointer);
+}
+
+
+void	*ft_memcpy(void *dest, void *src, int n)
+{
+	int	i;
+
+	i = 0;
+	if (!dest && !src)
+		return (NULL);
+	if (dest != src)
+	{
+		while (i < n)
+		{
+			((char *)dest)[i] = ((char *)src)[i];
+			i++;
+		}
+	}
+	return (dest);
 }
