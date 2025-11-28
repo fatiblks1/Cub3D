@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 06:33:19 by nrais             #+#    #+#             */
-/*   Updated: 2025/11/28 17:42:15 by nrais            ###   ########.fr       */
+/*   Updated: 2025/11/28 20:52:16 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,9 +84,9 @@ void	background(t_data *data)
 		while (x < WIDTH)
 		{
 			if (y < HEIGHT / 2)
-				pixel_put(data, x, y, 0x87CEEB); // sky
+				pixel_put(data, x, y, 0x87CEEB); // sky data->config.c
 			else
-				pixel_put(data, x, y, 0x228B22); // floor
+				pixel_put(data, x, y, 0x228B22); // floor data->config.c
 			x++;
 		}
 		y++;
