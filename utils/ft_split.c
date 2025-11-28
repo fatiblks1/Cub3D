@@ -1,0 +1,103 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_split.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/05 14:18:59 by fbelkass          #+#    #+#             */
+/*   Updated: 2025/11/28 21:31:06 by nrais            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../cub3d.h"
+
+char	*ft_substr(char *s, int start, int len)
+{
+	char	*r;
+	int		i;
+	int		slen;
+
+	if (!s)
+		return (NULL);
+	if (start > ft_strlen(s) || len == 0)
+		return (ft_strdup(""));
+	if (ft_strlen(s) - start < len)
+		slen = ft_strlen(s) - start;
+	else
+		slen = len;
+	r = gar_coll((slen + 1) * sizeof(char), 'a');
+	if (!r)
+		return (NULL);
+	i = 0;
+	while (i < slen)
+	{
+		r[i] = s[start + i];
+		i++;
+	}
+	r[i] = '\0';
+	return (r);
+}
+
+char	**free_splitted(char **splitted, int i)
+{
+	while (i >= 0)
+		free(splitted[i--]);
+	free(splitted);
+	return (NULL);
+}
+
+int	count(char *s, char c)
+{
+	size_t	i;
+	size_t	j;
+
+	j = 0;
+	i = 0;
+	while (s[i])
+	{
+		if (s[i] != c && (i == 0 || s[i - 1] == c))
+			j++;
+		i++;
+	}
+	return (j);
+}
+
+char	**copy(char *s, char c, char **r)
+{
+	int	i;
+	int	start;
+	int	l;
+
+	i = 0;
+	l = 0;
+	while (s[i])
+	{
+		while (s[i] && s[i] == c)
+			i++;
+		start = i;
+		while (s[i] && s[i] != c)
+			i++;
+		if (i > start)
+		{
+			r[l] = ft_substr(s, start, i - start);
+			if (!r[l])
+				return (free_splitted(r, l));
+			l++;
+		}
+	}
+	r[l] = NULL;
+	return (r);
+}
+
+char	**ft_split(char *s, char c)
+{
+	char	**r;
+
+	if (!s)
+		return (NULL);
+	r = gar_coll((count(s, c) + 1) * sizeof(char *), 'a');
+	if (!r)
+		return (NULL);
+	return (copy(s, c, r));
+}

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_mini_map.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 13:57:22 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/11/28 20:49:00 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/11/28 23:24:45 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,7 +99,7 @@ int	check_mini_map1(t_map_config *map_config, int i, int *count_players,
 		{
 			(*count_players)++;
 			map_config->x = j + 1;
-			map_config->y = i + 1;
+			map_config->y = i + 1;//check this 
 			map_config->direction = map_config->map[i][j];
 		}
 		if (!check_in_map(map_config, i, j, len))

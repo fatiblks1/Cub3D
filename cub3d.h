@@ -3,21 +3,41 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fbelkass <fbelkass@student.42.fr>          +#+  +:+       +#+        */
+/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/10/13 19:50:19 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/11/28 23:06:55 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
 
+# include <math.h>
+# include <mlx.h>
 # include <fcntl.h>
+# include <sys/time.h>
 # include <limits.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
+
+#define TITLE "cub3D" 
+#define WIDTH 1400
+#define HEIGHT 1000
+#define CELL 10
+
+#define ESC 53
+#define CLOSE_BUTTON 17
+//MOVEMENTS
+#define FORWARD 126
+#define BACK  125
+#define LEFT 123
+#define RIGHT 124
+
+#define FOV (M_PI / 3 )
+
+
 
 typedef struct s_gc
 {
@@ -54,7 +74,52 @@ typedef struct s_check
 	int			f;
 	int			c;
 }				t_check;
+////////////********RAYCASTING**********///////////
+typedef struct s_player
+{
+   double x;
+   double y;
+   double speed;
+   double rotSpeed;
+   double dir_x;
+   double dir_y;
+   double rotationAngle;    
+   
+} t_player;
 
+typedef struct s_point 
+{
+    double x;
+    double y;   
+} t_point;
+
+
+typedef struct s_rays
+{
+    double angle;
+    double distance;
+    double hitX;
+    double hitY;
+    char side;
+} t_rays;
+
+//mlx data 
+typedef struct s_data
+{
+       void *window;
+       void *mlx;
+       void *img;
+       void *addr;
+       int bpp;
+       int line_size;
+       int endian;
+       char **map;
+       t_player player;
+       t_rays rays[WIDTH];
+	   t_map_config config;
+       
+} t_data;
+////////////////***********************//////////////
 // libft
 int				ft_strlen(char *s);
 int				ft_strcmp(char *s1, char *s2);
@@ -94,5 +159,19 @@ void			initialize(t_check *check, int *start_end);
 
 char			*get_next_line(int fd);
 void			*gar_coll(int size, char flag);
+// raycasting functions
+int	key_hook(int keycode, t_data *data);
+int key_released(int keycode, t_data *data);
+int	close_window(t_data *data);
+void display_map(t_data *data);
+void init_window(t_data *data, t_map_config *t_map_config);
+void init_player(t_data *data, t_map_config *s_map_config);
+void pixel_put(t_data *data, int x, int y, int color);
+double normalize_angle( double angle);//might not need
+char wall_orientation(t_data *data, int i);
+void	background(t_data *data, t_map_config *config);
+void render_wall(t_data *data);
+// void raycast(t_data data);
+int game(t_data *data, t_map_config *config);
 
 #endif

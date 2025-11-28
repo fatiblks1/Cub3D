@@ -6,11 +6,11 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 04:11:58 by nrais             #+#    #+#             */
-/*   Updated: 2025/11/28 17:38:24 by nrais            ###   ########.fr       */
+/*   Updated: 2025/11/28 22:49:58 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "cube.h"
+#include "../cub3d.h"
 
 void bresenham_algo(t_data *data, int x0, int y0, int x1, int y1, int color)
 {
