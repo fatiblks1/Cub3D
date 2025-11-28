@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 06:13:07 by nrais             #+#    #+#             */
-/*   Updated: 2025/11/28 17:00:03 by nrais            ###   ########.fr       */
+/*   Updated: 2025/11/28 20:10:52 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,13 +50,13 @@ void init_window(t_data *data)
 
 void init_player(t_data *data)
 {
-    data->player.x = 1;
-    data->player.y = 3;
-    data->player.dir_x = 0; //-1 lest +1 right  walk 
-    data->player.dir_y = 0; // same shit        turn
-    data->player.rotationAngle = M_PI / 2; //direction  
+    data->player.x = 1; //data->config.x;
+    data->player.y = 2;//data->config.y;
+    data->player.dir_x = 0;//turn 
+    data->player.dir_y = 0;//walk
+    data->player.rotationAngle = M_PI / 2; //data->config.direction
     data->player.speed = 0.05;
-    data->player.rotSpeed = (M_PI / 180);//3 degrees per frame
+    data->player.rotSpeed = (M_PI / 180);
 }
 
 void pixel_put(t_data *data, int x, int y, int color)

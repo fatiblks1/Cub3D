@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 02:03:07 by nrais             #+#    #+#             */
-/*   Updated: 2025/11/22 06:17:52 by nrais            ###   ########.fr       */
+/*   Updated: 2025/11/28 19:48:39 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ int key_released(int keycode, t_data *data)
 	return (0);
 }
 
-int	key_hook(int keycode, t_data *data)
+int	key_hook(int keycode, t_data *data) 
 {
 	if (keycode == ESC)
 		close_window(data);

@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 18:30:33 by nrais             #+#    #+#             */
-/*   Updated: 2025/11/28 17:30:47 by nrais            ###   ########.fr       */
+/*   Updated: 2025/11/28 19:26:56 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,7 @@ typedef struct s_data
        int line_size;
        int endian;
        char **map;
+       t_map_config config;
        t_player player;
        t_rays rays[WIDTH];
        
