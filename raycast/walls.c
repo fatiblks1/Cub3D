@@ -1,14 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   walls.c                                            :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/22 06:33:19 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/08 18:33:48 by fbelkass         ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
 #include "../cub3d.h"
 
@@ -116,7 +105,7 @@ void	render_wall(t_data *data)
 		// else if (data->rays[i].side == 'E')
 		//     color = 0xFF0000;
 		// else if (data->rays[i].side == 'W')
-		//     color = 0x0000FF;
+		    // color = 0x0000FF;
 		color = 0xFF0000;
 		draw_vertical_line(data, i, start, end, color);
 		i++;

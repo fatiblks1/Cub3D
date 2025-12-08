@@ -1,4 +1,7 @@
 
+
+// i have to change it
+
 #include "../cub3d.h"
 
 #ifndef BUFFER_SIZE
