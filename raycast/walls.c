@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   walls.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/22 06:33:19 by nrais             #+#    #+#             */
-/*   Updated: 2025/11/30 00:29:19 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/08 18:33:48 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,10 +85,10 @@ void	background(t_data *data, t_map_config *config)
 		while (x < WIDTH)
 		{
 			if (y < HEIGHT / 2)
-				pixel_put(data, x, y, data->config.c); // sky data->config.c
+				pixel_put(data, x, y, config->c); // sky data->config.c
 					// weird colors
 			else
-				pixel_put(data, x, y, data->config.f); // floor data->config.c
+				pixel_put(data, x, y, config->f); // floor data->config.c
 			x++;
 		}
 		y++;

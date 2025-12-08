@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 14:08:37 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/08 16:08:41 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/12/08 16:16:04 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ int	main(int argc, char **argv)
 	}
 	print_map(&map_config);
 	print_str("Mini-map validation passed.\n");
-	// raycast(data);
+	//raycast(data);
 	init_window(&data , &map_config);
 	init_player(&data , &map_config);
     mlx_loop_hook(data.mlx, game, &data);
@@ -107,3 +107,4 @@ int	main(int argc, char **argv)
 	
 	return (0);
 }
+
