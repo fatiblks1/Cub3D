@@ -6,12 +6,13 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/30 14:08:37 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/11/28 23:11:05 by nrais            ###   ########.fr       */
+/*   Updated: 2025/11/29 19:53:30 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
-//print the map config
+
+// print the map config
 void	print_map(t_map_config *map_config)
 {
 	int	i;
@@ -28,7 +29,7 @@ void	print_map(t_map_config *map_config)
 	printf("WE: %s\n", map_config->we ? map_config->we : "(null)");
 	printf("EA: %s\n", map_config->ea ? map_config->ea : "(null)");
 	printf("Floor color (F): %d\n", map_config->f);
-	printf("Ceiling color (C): %d\n", );
+	printf("Ceiling color (C): %d\n", map_config->c);
 	printf("Width: %d\n", map_config->width);
 	printf("Height: %d\n", map_config->height);
 	printf("Player position: x = %d, y = %d\n", map_config->x, map_config->y);
@@ -56,7 +57,7 @@ void	print_map(t_map_config *map_config)
 int	main(int argc, char **argv)
 {
 	t_map_config	map_config;
-	t_data data;
+	t_data			data;
 	int				fd;
 
 	if (argc != 2)
@@ -97,13 +98,12 @@ int	main(int argc, char **argv)
 	print_map(&map_config);
 	print_str("Mini-map validation passed.\n");
 	// raycast(data);
-	init_window(&data , &map_config);
-	init_player(&data , &map_config);
-    mlx_loop_hook(data.mlx, game, &data);
-    mlx_loop(data.mlx);
+	init_window(&data, &map_config);
+	init_player(&data, &map_config);
+	mlx_loop_hook(data.mlx, game, &data);
+	mlx_loop(data.mlx);
 	////
 	gar_coll(0, 'f');
 	close(fd);
-	
 	return (0);
 }

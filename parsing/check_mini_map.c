@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 13:57:22 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/11/28 23:24:45 by nrais            ###   ########.fr       */
+/*   Updated: 2025/11/29 19:54:59 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ int	check_in_map(t_map_config *map_config, int i, int j, int len)
 		if (map_config->map[i - 1][j] == ' ' || map_config->map[i + 1][j] == ' '
 			|| map_config->map[i][j + 1] == ' ' || map_config->map[i][j
 			- 1] == ' ')
-			return (0);
+			return (0); 
 	}
 	return (1);
 }
@@ -98,8 +98,8 @@ int	check_mini_map1(t_map_config *map_config, int i, int *count_players,
 			|| map_config->map[i][j] == 'S' || map_config->map[i][j] == 'W')
 		{
 			(*count_players)++;
-			map_config->x = j + 1;
-			map_config->y = i + 1;//check this 
+			map_config->x = j + 0.25;
+			map_config->y = i + 0.25;//check this 
 			map_config->direction = map_config->map[i][j];
 		}
 		if (!check_in_map(map_config, i, j, len))

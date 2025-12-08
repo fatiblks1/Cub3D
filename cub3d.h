@@ -6,172 +6,172 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/11/28 23:06:55 by nrais            ###   ########.fr       */
+/*   Updated: 2025/11/29 20:11:24 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
 
+# include <fcntl.h>
+# include <limits.h>
 # include <math.h>
 # include <mlx.h>
-# include <fcntl.h>
-# include <sys/time.h>
-# include <limits.h>
 # include <stdio.h>
 # include <stdlib.h>
+# include <sys/time.h>
 # include <unistd.h>
 
-#define TITLE "cub3D" 
-#define WIDTH 1400
-#define HEIGHT 1000
-#define CELL 10
+# define TITLE "cub3D"
+# define WIDTH 1400
+# define HEIGHT 1000
+# define CELL 10
 
-#define ESC 53
-#define CLOSE_BUTTON 17
-//MOVEMENTS
-#define FORWARD 126
-#define BACK  125
-#define LEFT 123
-#define RIGHT 124
+# define ESC 53
+# define CLOSE_BUTTON 17
 
-#define FOV (M_PI / 3 )
+// MOVEMENTS
+# define FORWARD 126
+# define BACK 125
+# define LEFT 123
+# define RIGHT 124
 
-
+# define FOV (M_PI / 8)
+# define RAY_COUNT 2500
 
 typedef struct s_gc
 {
-	void		*ptr;
-	struct s_gc	*next;
-}				t_gc;
+	void			*ptr;
+	struct s_gc		*next;
+}					t_gc;
 
 typedef struct s_map_config
 {
-	char		*no;
-	char		*so;
-	char		*we;
-	char		*ea;
+	char			*no;
+	char			*so;
+	char			*we;
+	char			*ea;
 
-	int			f;
-	int			c;
+	int				f;
+	int				c;
 
-	char		**map;
-	int			width;
-	int			height;
+	char			**map;
+	int				width;
+	int				height;
 
-	int			x;
-	int			y;
-	char		direction;
+	int				x;
+	int				y;
+	char			direction;
 
-}				t_map_config;
+}					t_map_config;
 
 typedef struct s_check
 {
-	int			no;
-	int			so;
-	int			we;
-	int			ea;
-	int			f;
-	int			c;
-}				t_check;
+	int				no;
+	int				so;
+	int				we;
+	int				ea;
+	int				f;
+	int				c;
+}					t_check;
 ////////////********RAYCASTING**********///////////
 typedef struct s_player
 {
-   double x;
-   double y;
-   double speed;
-   double rotSpeed;
-   double dir_x;
-   double dir_y;
-   double rotationAngle;    
-   
-} t_player;
+	double			x;
+	double			y;
+	double			speed;
+	double			rotSpeed;
+	double			dir_x;
+	double			dir_y;
+	double			rotationAngle;
 
-typedef struct s_point 
+}					t_player;
+
+typedef struct s_point
 {
-    double x;
-    double y;   
-} t_point;
-
+	double			x;
+	double			y;
+}					t_point;
 
 typedef struct s_rays
 {
-    double angle;
-    double distance;
-    double hitX;
-    double hitY;
-    char side;
-} t_rays;
+	double			angle;
+	double			distance;
+	double			hitX;
+	double			hitY;
+	char			side;
+}					t_rays;
 
-//mlx data 
+// mlx data
 typedef struct s_data
 {
-       void *window;
-       void *mlx;
-       void *img;
-       void *addr;
-       int bpp;
-       int line_size;
-       int endian;
-       char **map;
-       t_player player;
-       t_rays rays[WIDTH];
-	   t_map_config config;
-       
-} t_data;
+	void			*window;
+	void			*mlx;
+	void			*img;
+	void			*addr;
+	int				bpp;
+	int				line_size;
+	int				endian;
+	char			**map;
+	t_player		player;
+	t_rays			rays[RAY_COUNT];
+	t_map_config	config;
+
+}					t_data;
 ////////////////***********************//////////////
 // libft
-int				ft_strlen(char *s);
-int				ft_strcmp(char *s1, char *s2);
-void			print_str(char *s);
-char			*ft_strdup(char *s);
-int				ft_atoi(char *str);
-char			*trim_line(char *line);
-int				is_num(char *num);
-char			**ft_split(char *s, char c);
-void	*ft_memset(void *pointer, int value, int count);
-void	*ft_memcpy(void *dest, void *src, int n);
+int					ft_strlen(char *s);
+int					ft_strcmp(char *s1, char *s2);
+void				print_str(char *s);
+char				*ft_strdup(char *s);
+int					ft_atoi(char *str);
+char				*trim_line(char *line);
+int					is_num(char *num);
+char				**ft_split(char *s, char c);
+void				*ft_memset(void *pointer, int value, int count);
+void				*ft_memcpy(void *dest, void *src, int n);
 
 // parsing utils
-int				count_dots(char *filename);
-int				open_file(char *filename);
-int				check_file(char *filename);
-char			*get_word(char *s);
-char			*get_path(char *line);
-int				check_map(int fd, t_map_config *map_config);
-int				is_map_char(char c);
-int				check_in_map(t_map_config *map_config, int i, int j, int len);
-int				check_mini_map(t_map_config *map_config);
-int				check_mini_map1(t_map_config *map_config, int i,
-					int *count_players, int len);
-int				check_path(char *path);
-int				check_color(char *color, int *value);
-char			**add_line_to_map(int *height, char *line, char **map);
-int				handel_map(char *line, t_map_config *map_config);
-int				handel_map(char *line, t_map_config *map_config);
-int				handel_directions_colors1(char *r, char *path, t_check *check,
-					t_map_config *map_config);
-int				handel_directions_colors(char *r, char *path, t_check *check,
-					t_map_config *map_config);
-int				line_parser(t_check *check, char *trimm,
-					t_map_config *map_config, int *start_end);
-void			initialize(t_check *check, int *start_end);
+int					count_dots(char *filename);
+int					open_file(char *filename);
+int					check_file(char *filename);
+char				*get_word(char *s);
+char				*get_path(char *line);
+int					check_map(int fd, t_map_config *map_config);
+int					is_map_char(char c);
+int					check_in_map(t_map_config *map_config, int i, int j,
+						int len);
+int					check_mini_map(t_map_config *map_config);
+int					check_mini_map1(t_map_config *map_config, int i,
+						int *count_players, int len);
+int					check_path(char *path);
+int					check_color(char *color, int *value);
+char				**add_line_to_map(int *height, char *line, char **map);
+int					handel_map(char *line, t_map_config *map_config);
+int					handel_map(char *line, t_map_config *map_config);
+int					handel_directions_colors1(char *r, char *path,
+						t_check *check, t_map_config *map_config);
+int					handel_directions_colors(char *r, char *path,
+						t_check *check, t_map_config *map_config);
+int					line_parser(t_check *check, char *trimm,
+						t_map_config *map_config, int *start_end);
+void				initialize(t_check *check, int *start_end);
 
-char			*get_next_line(int fd);
-void			*gar_coll(int size, char flag);
+char				*get_next_line(int fd);
+void				*gar_coll(int size, char flag);
 // raycasting functions
-int	key_hook(int keycode, t_data *data);
-int key_released(int keycode, t_data *data);
-int	close_window(t_data *data);
-void display_map(t_data *data);
-void init_window(t_data *data, t_map_config *t_map_config);
-void init_player(t_data *data, t_map_config *s_map_config);
-void pixel_put(t_data *data, int x, int y, int color);
-double normalize_angle( double angle);//might not need
-char wall_orientation(t_data *data, int i);
-void	background(t_data *data, t_map_config *config);
-void render_wall(t_data *data);
+int					key_hook(int keycode, t_data *data);
+int					key_released(int keycode, t_data *data);
+int					close_window(t_data *data);
+void				display_map(t_data *data);
+void				init_window(t_data *data, t_map_config *t_map_config);
+void				init_player(t_data *data, t_map_config *s_map_config);
+void				pixel_put(t_data *data, int x, int y, int color);
+double	normalize_angle(double angle); // might not need
+char				wall_orientation(t_data *data, int i);
+void				background(t_data *data, t_map_config *config);
+void				render_wall(t_data *data);
 // void raycast(t_data data);
-int game(t_data *data, t_map_config *config);
+int					game(t_data *data, t_map_config *config);
 
 #endif

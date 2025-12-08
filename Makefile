@@ -1,5 +1,6 @@
 CC = cc 
 CFLAGS = -Wall -Werror -Wextra -fsanitize=address
+MLX42 = /mnt/homes/nrais/Desktop/MLX42
 MLX_FLAGS = -lmlx -framework OpenGL -framework AppKit 
 
 

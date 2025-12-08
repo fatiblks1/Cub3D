@@ -16,22 +16,22 @@ int	close_window(t_data *data)
 {
 	mlx_destroy_image(data->mlx, data->img);
 	mlx_destroy_window(data->mlx, data->window);
-	//free mlx
+	// free mlx
 	exit(1);
 }
 
-int key_released(int keycode, t_data *data)
+int	key_released(int keycode, t_data *data)
 {
 	if (keycode == ESC)
 		close_window(data);
-    else if (keycode == FORWARD)
+	else if (keycode == FORWARD)
 		data->player.dir_x = 0;
-    else if (keycode == BACK)
+	else if (keycode == BACK)
 		data->player.dir_x = 0;
-    else if (keycode == LEFT)
+	else if (keycode == LEFT)
 		data->player.dir_y = 0;
-    else if (keycode == RIGHT)
-		data->player.dir_y = 0;	
+	else if (keycode == RIGHT)
+		data->player.dir_y = 0;
 	return (0);
 }
 
@@ -39,22 +39,21 @@ int	key_hook(int keycode, t_data *data)
 {
 	if (keycode == ESC)
 		close_window(data);
-    else if (keycode == FORWARD)
+	else if (keycode == FORWARD)
 		data->player.dir_x = 1;
-    else if (keycode == BACK)
+	else if (keycode == BACK)
 		data->player.dir_x = -1;
-    else if (keycode == LEFT)
+	else if (keycode == LEFT)
 		data->player.dir_y = -1;
-    else if (keycode == RIGHT)
+	else if (keycode == RIGHT)
 		data->player.dir_y = 1;
-    return (0);
+	return (0);
 }
 
 // int	mouse_hook(int button, int x, int y, t_data *data)
 // {
-//   //bonus  
+//   //bonus
 // }
-
 
 //******************* MIGHT NEED LATER********************
 // void	background(t_data *data)
