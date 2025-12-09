@@ -88,6 +88,7 @@ t_point	single_ray(t_data *data, double ray_angle)
 	return (hit);
 }
 
+
 void	cast_all_rays(t_data *data)
 {
 	double	start;

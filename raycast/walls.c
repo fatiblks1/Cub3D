@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 09:54:23 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/09 15:43:15 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/12/09 17:00:43 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,9 +131,9 @@ void	background(t_data *data, t_map_config *config)
 		while (x < WIDTH)
 		{
 			if (y < HEIGHT / 2)
-				pixel_put(data, x, y, get_rgba(135, 206, 235)); // Sky blue
+				pixel_put(data, x, y, data->config.c);
 			else
-				pixel_put(data, x, y, get_rgba(101, 67, 33)); // Brown floor
+				pixel_put(data, x, y, data->config.f);
 			x++;
 		}
 		y++;
