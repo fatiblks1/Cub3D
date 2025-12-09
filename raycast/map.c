@@ -39,7 +39,7 @@ void	bresenham_algo(t_data *data, int x0, int y0, int x1, int y1, int color)
 		}
 	}
 }
-
+ 
 void	draw_player(t_data *data, int xc, int yc, int r, int color)
 {
 	int	y;
@@ -68,7 +68,7 @@ t_point	single_ray(t_data *data, double ray_angle)
 	int		px;
 	int		py;
 	int		dx;
-    int     dy;
+	int		dy;
 
 	ray_x = data->player.x;
 	ray_y = data->player.y;
@@ -81,8 +81,8 @@ t_point	single_ray(t_data *data, double ray_angle)
 	px = data->player.x * CELL;
 	py = data->player.y * CELL;
 	dx = ray_x * CELL;
-	dy = ray_y * CELL; // hdchi kaml scalling
-	hit.x = ray_x * CELL;
+	dy = ray_y * CELL;
+	hit.x = ray_x * CELL;  // Return in pixel coordinates
 	hit.y = ray_y * CELL;
 	bresenham_algo(data, px, py, dx, dy, 0x00008B);
 	return (hit);
@@ -97,19 +97,23 @@ void	cast_all_rays(t_data *data)
 	int		i;
 
 	start = data->player.rotationAngle - (FOV / 2);
-	step = FOV / RAY_COUNT;
+	step = FOV / WIDTH;  // FIXED: Use WIDTH instead of RAY_COUNT
 	i = 0;
-	while (i < RAY_COUNT)
+	while (i < WIDTH)  // FIXED: Loop through WIDTH
 	{
 		ray_angle = start + i * step;
 		hit = single_ray(data, ray_angle);
 		data->rays[i].angle = ray_angle;
 		data->rays[i].hitX = hit.x;
 		data->rays[i].hitY = hit.y;
-		data->rays[i].distance = sqrt(pow(hit.x - data->player.x * CELL, 2)
-				+ pow(hit.y - data->player.y * CELL, 2));
+		
+		// FIXED: Calculate distance correctly (both in pixel coordinates)
+		data->rays[i].distance = sqrt(
+			pow(hit.x - data->player.x * CELL, 2) + 
+			pow(hit.y - data->player.y * CELL, 2)
+		);
+		
 		data->rays[i].side = wall_orientation(data, i);
-		// printf("%f\n", data->rays[i].angle);
 		i++;
 	}
 }

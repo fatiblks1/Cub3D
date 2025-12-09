@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/09 09:54:51 by nrais             #+#    #+#             */
+/*   Updated: 2025/12/09 09:56:58 by nrais            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../cub3d.h"
 
@@ -11,7 +22,18 @@ void	update_frame(t_data *data)
 	move_step = data->player.dir_x * data->player.speed;
 	pos_x = data->player.x + cos(data->player.rotationAngle) * move_step;
 	pos_y = data->player.y + sin(data->player.rotationAngle) * move_step;
-	if (pos_y < 0 || pos_y >= HEIGHT || pos_x < 0 || pos_x >= WIDTH)
+	
+	// FIXED: Check bounds correctly (player position is in grid coordinates)
+	// Get map dimensions
+	int map_height = 0;
+	while (data->map[map_height])
+		map_height++;
+	int map_width = 0;
+	if (map_height > 0)
+		while (data->map[0][map_width])
+			map_width++;
+	
+	if (pos_y < 0 || pos_y >= map_height || pos_x < 0 || pos_x >= map_width)
 		return ;
 	if (data->map[(int)pos_y][(int)pos_x] != '1')
 	{
@@ -31,7 +53,7 @@ void	render_frame(t_data *data, t_map_config *config)
 int	game(t_data *data, t_map_config *config)
 {
 	update_frame(data);
-	render_frame(data, config);
+	render_frame(data, config);  // Pass NULL if you don't need config in render
 	return (0);
 }
 

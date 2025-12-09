@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/11/29 20:11:24 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/09 09:40:03 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 # include <stdlib.h>
 # include <sys/time.h>
 # include <unistd.h>
+# include <stdbool.h>
 
 # define TITLE "cub3D"
 # define WIDTH 1400
@@ -37,7 +38,7 @@
 # define RIGHT 124
 
 # define FOV (M_PI / 8)
-# define RAY_COUNT 2500
+# define RAY_COUNT 1400
 
 typedef struct s_gc
 {
