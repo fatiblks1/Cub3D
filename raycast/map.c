@@ -95,7 +95,10 @@ void	cast_all_rays(t_data *data)
 	double	ray_angle;
 	t_point	hit;
 	int		i;
-
+	//textures
+	double wx;
+	double wy;
+	//
 	start = data->player.rotationAngle - (FOV / 2);
 	step = FOV / WIDTH;  // FIXED: Use WIDTH instead of RAY_COUNT
 	i = 0;
@@ -107,6 +110,18 @@ void	cast_all_rays(t_data *data)
 		data->rays[i].hitX = hit.x;
 		data->rays[i].hitY = hit.y;
 		
+		//textures
+	
+
+		wx = fmod(data->rays[i].hitX, CELL);
+		wy = fmod(data->rays[i].hitY, CELL);
+
+		if (data->rays[i].side == 'N' || data->rays[i].side == 'S')
+			data->rays[i].wall_x = wx / CELL;
+		else
+			data->rays[i].wall_x = wy / CELL;
+
+		//textures
 		// FIXED: Calculate distance correctly (both in pixel coordinates)
 		data->rays[i].distance = sqrt(
 			pow(hit.x - data->player.x * CELL, 2) + 

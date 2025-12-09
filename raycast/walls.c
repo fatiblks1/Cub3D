@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   walls.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 09:54:23 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/09 09:59:29 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/09 15:43:15 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -140,33 +140,84 @@ void	background(t_data *data, t_map_config *config)
 	}
 }
 
-void	render_wall(t_data *data)
-{
-	int		i;
-	int		start;
-	int		end;
-	double	wall;
-	int		color;
+// void	render_wall(t_data *data)
+// {
+// 	int		i;
+// 	int		start;
+// 	int		end;
+// 	double	wall;
+// 	int		color;
 
-	i = 0;
-	while (i < WIDTH)
-	{
-		wall = find_wall_height(data, i);
-		start = (HEIGHT / 2) - (wall / 2);
-		end = (HEIGHT / 2) + (wall / 2);
+// 	i = 0;
+// 	while (i < WIDTH)
+// 	{
+// 		wall = find_wall_height(data, i);
+// 		start = (HEIGHT / 2) - (wall / 2);
+// 		end = (HEIGHT / 2) + (wall / 2);
 		
-		if (data->rays[i].side == 'N')
-			color = 0xFF0000;  // Red
-		else if (data->rays[i].side == 'S')
-			color = 0x00FF00;  // Green
-		else if (data->rays[i].side == 'E')
-			color = 0xFF0000;  // Blue
-		else if (data->rays[i].side == 'W')
-			color = 0x00FF00;  // Yellow
-		else
-			color = 0xFFFFFF;  // White (fallback)
+// 		if (data->rays[i].side == 'N')
+// 			color = 0xFF0000;  // Red
+// 		else if (data->rays[i].side == 'S')
+// 			color = 0x00FF00;  // Green
+// 		else if (data->rays[i].side == 'E')
+// 			color = 0xFF0000;  // Blue
+// 		else if (data->rays[i].side == 'W')
+// 			color = 0x00FF00;  // Yellow
+// 		else
+// 			color = 0xFFFFFF;  // White (fallback)
 			
-		draw_vertical_line(data, i, start, end, color);
-		i++;
-	}
+// 		draw_vertical_line(data, i, start, end, color);
+// 		i++;
+// 	}
+// }
+
+
+
+//textures
+void render_wall(t_data *data)
+{
+    int     x = 0;
+
+    while (x < WIDTH)
+    {
+        double wall_height = find_wall_height(data, x);
+        int start = (HEIGHT / 2) - (wall_height / 2);
+        int end   = (HEIGHT / 2) + (wall_height / 2);
+
+        if (start < 0) start = 0;
+        if (end >= HEIGHT) end = HEIGHT - 1;
+
+        // pick texture
+        t_texture *tex;
+        if (data->rays[x].side == 'N') tex = &data->tex_no;
+        else if (data->rays[x].side == 'S') tex = &data->tex_so;
+        else if (data->rays[x].side == 'E') tex = &data->tex_ea;
+        else                                tex = &data->tex_we;
+
+        // horizontal tex coordinate
+        int tex_x = (int)(data->rays[x].wall_x * tex->width);
+        if (tex_x < 0) tex_x = 0;
+        if (tex_x >= tex->width) tex_x = tex->width - 1;
+
+        // vertical sampling step
+        double step = (double)tex->height / wall_height;
+        double tex_pos = (start - (HEIGHT - wall_height) / 2) * step;
+
+        for (int y = start; y < end; y++)
+        {
+            int tex_y = (int)tex_pos;
+            tex_pos += step;
+
+            unsigned int *tp = (unsigned int *)tex->addr;
+            unsigned int color = tp[tex_y * tex->width + tex_x];
+
+            pixel_put(data, x, y, color);
+        }
+        x++;
+    }
 }
+
+
+
+
+//

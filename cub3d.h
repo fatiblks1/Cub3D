@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/09 09:40:03 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/09 15:40:01 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,30 @@ typedef struct s_rays
 	double			hitX;
 	double			hitY;
 	char			side;
+	
+	//textures
+	double wall_x;
+	//
 }					t_rays;
+
+
+
+//textures
+typedef struct s_texture
+{
+    void    *img;
+    char    *addr;
+    int     width;
+    int     height;
+    int     bpp;
+    int     line_size;
+    int     endian;
+}   t_texture;
+
+
+///
+
+
 
 // mlx data
 typedef struct s_data
@@ -117,9 +140,25 @@ typedef struct s_data
 	t_player		player;
 	t_rays			rays[RAY_COUNT];
 	t_map_config	config;
+	
+
+	//textures
+	t_texture   tex_no;
+	t_texture   tex_so;
+	t_texture   tex_we;
+	t_texture   tex_ea;
+	//
 
 }					t_data;
 ////////////////***********************//////////////
+
+
+//TEXTURES
+
+void load_textures(t_data *data);
+
+///
+
 // libft
 int					ft_strlen(char *s);
 int					ft_strcmp(char *s1, char *s2);

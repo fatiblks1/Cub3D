@@ -7,22 +7,55 @@ static void	ft_error(void *value)
 		exit(1);
 }
 
+// void	init_window(t_data *data, t_map_config *mapy)
+// {
+// 	data->mlx = mlx_init();
+// 	ft_error(data->mlx);
+// 	data->window = mlx_new_window(data->mlx, WIDTH, HEIGHT, TITLE);
+// 	ft_error(data->window);
+// 	data->img = mlx_new_image(data->mlx, WIDTH, HEIGHT);
+// 	ft_error(data->img);
+// 	data->addr = mlx_get_data_addr(data->img, &data->bpp, &data->line_size,
+// 			&data->endian);
+// 	ft_error(data->addr);
+// 	data->map = mapy->map;
+// 	mlx_hook(data->window, 2, 1L << 0, key_hook, data); // KeyPress
+// 	mlx_hook(data->window, 3, 1L << 1, key_released, data);
+// 	mlx_hook(data->window, CLOSE_BUTTON, 0, close_window, data);
+// }
+
+
+//textures
+
 void	init_window(t_data *data, t_map_config *mapy)
 {
 	data->mlx = mlx_init();
 	ft_error(data->mlx);
+
+	// ✔️ FIX: Copy config BEFORE loading textures
+	data->config = *mapy;
+
+	load_textures(data);    // now textures have valid paths
+
 	data->window = mlx_new_window(data->mlx, WIDTH, HEIGHT, TITLE);
 	ft_error(data->window);
+
 	data->img = mlx_new_image(data->mlx, WIDTH, HEIGHT);
 	ft_error(data->img);
+
 	data->addr = mlx_get_data_addr(data->img, &data->bpp, &data->line_size,
 			&data->endian);
 	ft_error(data->addr);
+
 	data->map = mapy->map;
-	mlx_hook(data->window, 2, 1L << 0, key_hook, data); // KeyPress
+
+	mlx_hook(data->window, 2, 1L << 0, key_hook, data);
 	mlx_hook(data->window, 3, 1L << 1, key_released, data);
 	mlx_hook(data->window, CLOSE_BUTTON, 0, close_window, data);
 }
+
+
+//
 
 void	init_player(t_data *data, t_map_config *config)
 {
