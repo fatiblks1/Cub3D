@@ -2,7 +2,7 @@
 
 #include "../cub3d.h"
 
-static void load_one_texture(t_data *data, t_texture *tex, char *path)
+void load_one_texture(t_data *data, t_texture *tex, char *path)
 {
 	print_str("Trying to load: ");
 	print_str(path);
@@ -24,3 +24,5 @@ void load_textures(t_data *data)
     load_one_texture(data, &data->tex_we, data->config.we);
     load_one_texture(data, &data->tex_ea, data->config.ea);
 }
+
+

@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 09:54:23 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/09 17:00:43 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/12/09 18:32:31 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -174,6 +174,8 @@ void	background(t_data *data, t_map_config *config)
 
 
 //textures
+
+
 void render_wall(t_data *data)
 {
     int     x = 0;
@@ -221,3 +223,4 @@ void render_wall(t_data *data)
 
 
 //
+
