@@ -23,7 +23,8 @@ void	bresenham_algo(t_data *data, int x0, int y0, int x1, int y1, int color)
 	err = dx - dy;
 	while (1)
 	{
-		pixel_put(data, x0, y0, color);
+		if (x0 >= 0 && x0 < WIDTH && y0 >= 0 && y0 < HEIGHT)
+			pixel_put(data, x0, y0, color);
 		if (x0 == x1 && y0 == y1)
 			break ;
 		e2 = 2 * err;
@@ -89,49 +90,49 @@ t_point	single_ray(t_data *data, double ray_angle)
 }
 
 
-void	cast_all_rays(t_data *data)
+void    cast_all_rays(t_data *data)
 {
-	double	start;
-	double	step;
-	double	ray_angle;
-	t_point	hit;
-	int		i;
-	//textures
-	double wx;
-	double wy;
-	//
-	start = data->player.rotationAngle - (FOV / 2);
-	step = FOV / WIDTH;  // FIXED: Use WIDTH instead of RAY_COUNT
-	i = 0;
-	while (i < WIDTH)  // FIXED: Loop through WIDTH
-	{
-		ray_angle = start + i * step;
-		hit = single_ray(data, ray_angle);
-		data->rays[i].angle = ray_angle;
-		data->rays[i].hitX = hit.x;
-		data->rays[i].hitY = hit.y;
-		
-		//textures
-	
+    double    start;
+    double    step;
+    double    ray_angle;
+    t_point    hit;
+    int        i;
+    double    wx;
+    double    wy;
 
-		wx = fmod(data->rays[i].hitX, CELL);
-		wy = fmod(data->rays[i].hitY, CELL);
+    start = data->player.rotationAngle - (FOV / 2);
+    step = FOV / WIDTH;
+    i = 0;
 
-		if (data->rays[i].side == 'N' || data->rays[i].side == 'S')
-			data->rays[i].wall_x = wx / CELL;
-		else
-			data->rays[i].wall_x = wy / CELL;
+    while (i < WIDTH)
+    {
+        ray_angle = start + i * step;
+        hit = single_ray(data, ray_angle);
 
-		//textures
-		// FIXED: Calculate distance correctly (both in pixel coordinates)
-		data->rays[i].distance = sqrt(
-			pow(hit.x - data->player.x * CELL, 2) + 
-			pow(hit.y - data->player.y * CELL, 2)
-		);
-		
-		data->rays[i].side = wall_orientation(data, i);
-		i++;
-	}
+        data->rays[i].angle = ray_angle;
+        data->rays[i].hitX = hit.x;
+        data->rays[i].hitY = hit.y;
+
+        // FIRST: determine orientation
+        data->rays[i].side = wall_orientation(data, i);
+
+        // Compute wall_x
+        wx = fmod(hit.x, CELL);
+        wy = fmod(hit.y, CELL);
+
+        if (data->rays[i].side == 'N' || data->rays[i].side == 'S')
+            data->rays[i].wall_x = wx / CELL;
+        else
+            data->rays[i].wall_x = wy / CELL;
+
+        // Distance
+        data->rays[i].distance = sqrt(
+            pow(hit.x - data->player.x * CELL, 2) +
+            pow(hit.y - data->player.y * CELL, 2)
+        );
+
+        i++;
+    }
 }
 
 void	display_map(t_data *data) 

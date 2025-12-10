@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/09 18:56:23 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/12/10 03:56:34 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@
 # define RIGHT 124
 
 # define FOV (M_PI / 8)
-# define RAY_COUNT 1400
+# define RAY_COUNT 2000
 
 typedef struct s_gc
 {
@@ -214,5 +214,6 @@ void				background(t_data *data, t_map_config *config);
 void				render_wall(t_data *data);
 // void raycast(t_data data);
 int					game(t_data *data, t_map_config *config);
+void	bresenham_algo(t_data *data, int x0, int y0, int x1, int y1, int color);
 
 #endif

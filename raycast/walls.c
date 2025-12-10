@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   walls.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 09:54:23 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/09 18:32:31 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/12/10 03:44:05 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,20 +98,22 @@ char	wall_orientation(t_data *data, int i)
 		return (sin(angle) > 0) ? 'S' : 'N';
 }
 
-void	draw_vertical_line(t_data *data, int x, int start, int end, int color)
+// Current approach (what you should use)
+void draw_vertical_line(t_data *data, int x, int start, int end, int color)
 {
-	int	y;
-
-	if (start < 0)
-		start = 0;
-	if (end >= HEIGHT)
-		end = HEIGHT - 1;
-	y = start;
-	while (y <= end)
-	{
-		pixel_put(data, x, y, color);
-		y++;
-	}
+    int y;
+    
+    if (start < 0)
+        start = 0;
+    if (end >= HEIGHT)
+        end = HEIGHT - 1;
+    
+    y = start;
+    while (y <= end)
+    {
+        pixel_put(data, x, y, color);
+        y++;
+    }
 }
 
 int	get_rgba(int r, int g, int b)
@@ -165,7 +167,7 @@ void	background(t_data *data, t_map_config *config)
 // 			color = 0x00FF00;  // Yellow
 // 		else
 // 			color = 0xFFFFFF;  // White (fallback)
-			
+// 		// bresenham_algo(data, i, start, i, end, color);
 // 		draw_vertical_line(data, i, start, end, color);
 // 		i++;
 // 	}
@@ -186,8 +188,10 @@ void render_wall(t_data *data)
         int start = (HEIGHT / 2) - (wall_height / 2);
         int end   = (HEIGHT / 2) + (wall_height / 2);
 
-        if (start < 0) start = 0;
-        if (end >= HEIGHT) end = HEIGHT - 1;
+        if (start < 0) 
+			start = 0;
+        if (end >= HEIGHT) 
+			end = HEIGHT - 1;
 
         // pick texture
         t_texture *tex;
