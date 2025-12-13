@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/10 03:56:34 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/13 04:01:24 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,7 @@ typedef struct s_point
 {
 	double			x;
 	double			y;
+	int				side;
 }					t_point;
 
 typedef struct s_rays
@@ -208,12 +209,12 @@ void				display_map(t_data *data);
 void				init_window(t_data *data, t_map_config *t_map_config);
 void				init_player(t_data *data, t_map_config *s_map_config);
 void				pixel_put(t_data *data, int x, int y, int color);
-double	normalize_angle(double angle); // might not need
+double	normalize_angle(double angle);
 char				wall_orientation(t_data *data, int i);
 void				background(t_data *data, t_map_config *config);
 void				render_wall(t_data *data);
-// void raycast(t_data data);
+void    cast_all_rays(t_data *data);
 int					game(t_data *data, t_map_config *config);
 void	bresenham_algo(t_data *data, int x0, int y0, int x1, int y1, int color);
-
+char orientation(int side, int i, t_data *data);
 #endif

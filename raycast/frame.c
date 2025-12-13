@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
+/*   frame.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 09:54:51 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/09 09:56:58 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/13 03:50:48 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,6 @@ void	update_frame(t_data *data)
 	move_step = data->player.dir_x * data->player.speed;
 	pos_x = data->player.x + cos(data->player.rotationAngle) * move_step;
 	pos_y = data->player.y + sin(data->player.rotationAngle) * move_step;
-	
-	// FIXED: Check bounds correctly (player position is in grid coordinates)
-	// Get map dimensions
 	int map_height = 0;
 	while (data->map[map_height])
 		map_height++;
@@ -53,13 +50,6 @@ void	render_frame(t_data *data, t_map_config *config)
 int	game(t_data *data, t_map_config *config)
 {
 	update_frame(data);
-	render_frame(data, config);  // Pass NULL if you don't need config in render
+	render_frame(data, config);
 	return (0);
 }
-
-// void raycast(t_data data)
-// {
-//     init_player(&data);
-//     mlx_loop_hook(data.mlx, game, &data);
-//     mlx_loop(data.mlx);
-// }
