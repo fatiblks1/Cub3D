@@ -7,6 +7,8 @@ char	*get_word(char *s)
 	char	*r;
 
 	i = 0;
+	while (*s && (*s == ' ' || *s == '\t' || *s == '\n'))
+		s++;
 	while (s[i] && s[i] != ' ' && s[i] != '\t' && s[i] != '\n')
 		i++;
 	r = gar_coll(i + 1, 'a');
@@ -27,6 +29,7 @@ char	*get_path(char *line)
 	int	i;
 
 	i = 0;
+	line = trim_line(line);
 	while (line[i] && line[i] != ' ' && line[i] != '\t')
 		i++;
 	while (line[i] && (line[i] == ' ' || line[i] == '\t'))
@@ -41,6 +44,7 @@ int	check_path(char *path)
 	int	fd;
 
 	fd = open(path, O_RDONLY);
+	
 	if (fd < 0)
 		return (0);
 	close(fd);

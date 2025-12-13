@@ -10,7 +10,7 @@ char	*trim_line(char *line)
 
 	start = 0;
 	end = ft_strlen(line) - 1;
-	while (line[start] && (line[start] == ' ' || line[start] == '\t'))
+	while (line[start] && (line[start] == ' ' || line[start] == '\t' || line[start] == '\n' ))
 		start++;
 	while (end >= start && (line[end] == ' ' || line[end] == '\t'
 			|| line[end] == '\n'))

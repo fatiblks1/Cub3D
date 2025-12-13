@@ -76,6 +76,7 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	print_str("Map configuration seems OK.\n");
+	print_map(&map_config);
 	if (!check_mini_map(&map_config))
 	{
 		print_str("Error: Mini-map is not valid (not closed or invalid chars).\n");
