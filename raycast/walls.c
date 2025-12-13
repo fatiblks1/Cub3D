@@ -60,7 +60,7 @@ void render_wall(t_data *data)
         // vertical sampling step
         double step = (double)tex->height / wall_height;
         double tex_pos = (start - (HEIGHT - wall_height) / 2) * step;
-
+        // while mashi for rah mashi cpp hadiiiiiiiiiii :)
         for (int y = start; y < end; y++)
         {
             int tex_y = (int)tex_pos;
