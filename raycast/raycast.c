@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 03:45:54 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/15 11:46:22 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/15 12:53:33 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,10 @@ t_point single_ray(t_data *data, double angle)
     return result;
 }
 
-
+double distance(double x, double y)
+{
+    return(sqrt(pow(x * CELL, 2) + pow(y  * CELL, 2)));
+}
 void    cast_all_rays(t_data *data)
 {
     double    start;
@@ -93,13 +96,11 @@ void    cast_all_rays(t_data *data)
     double    ray_angle;
     t_point    hit;
     int        i;
-    double    wx;
-    double    wy;//CHECK HADO CHKIDIRO 
 
     start = data->player.rotationAngle - (FOV / 2);
     step = FOV / WIDTH;
     i = 0;
-    while (i < WIDTH)
+    while (i < WIDTH)//num
     {
         ray_angle = start + i * step;
         hit = single_ray(data, ray_angle);
@@ -108,16 +109,17 @@ void    cast_all_rays(t_data *data)
         data->rays[i].hitX = hit.x;
         data->rays[i].hitY = hit.y;
         data->rays[i].side = orientation(hit.side, i,data);
-        wx = fmod(hit.x, CELL);
-        wy = fmod(hit.y, CELL);
-        if (data->rays[i].side == 'N' || data->rays[i].side == 'S')
-            data->rays[i].wall_x = wx / CELL;
-        else
-            data->rays[i].wall_x = wy / CELL;
         data->rays[i].distance = sqrt(
             pow(hit.x - data->player.x * CELL, 2) +
             pow(hit.y - data->player.y * CELL, 2)
-        );
+        );//chi blan hna
+        if (data->rays[i].side == 'N' || data->rays[i].side == 'S')
+            data->rays[i].wall_x = fmod(hit.x, CELL) / CELL;
+        else
+            data->rays[i].wall_x = fmod(hit.y, CELL) / CELL;
         i++;
     }
 }
+
+        // wx = fmod(hit.x, CELL);
+        // wy = fmod(hit.y, CELL);

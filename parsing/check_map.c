@@ -99,9 +99,6 @@ char *trimi_l9dam(char *s)
     return r;
 }
 
-//
-
-
 int	line_parser(t_check *check, char *trimm, t_map_config *map_config,
 		int *start_end)
 {

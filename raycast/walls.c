@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 09:54:23 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/15 12:23:26 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/15 12:36:51 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 double	correct_distortion(t_data *data, int i)
 {
 	return data->rays[i].distance * cos(data->rays[i].angle
-			- data->player.rotationAngle);
+			- data->player.rotationAngle);//projects the ray perpendicularely to avoid dik l fish eye
 }
 
 double	find_wall_height(t_data *data, int i)
@@ -25,9 +25,9 @@ double	find_wall_height(t_data *data, int i)
 	double	dist_proj_plane;
 
 	dist_proj_plane = (WIDTH / 2) / tan(FOV / 2);
-	height = (CELL * dist_proj_plane) / correct_distortion(data, i);
+	height = (CELL * dist_proj_plane) / correct_distortion(data, i);//fov kbir atban fih l fish eye effects
 	return (height);
-}
+}//converts hight into pixels 
 
 //textures
 
@@ -35,6 +35,7 @@ double	find_wall_height(t_data *data, int i)
 // {
     
 // }hadi an7t fiha logic d textures
+
 void render_wall(t_data *data)
 {
     int  x;
