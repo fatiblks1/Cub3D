@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 03:45:54 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/15 14:27:29 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/12/15 20:42:51 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,3 +123,5 @@ void    cast_all_rays(t_data *data)
 
         // wx = fmod(hit.x, CELL);
         // wy = fmod(hit.y, CELL);
+		
+		
