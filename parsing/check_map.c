@@ -122,6 +122,8 @@ int	line_parser(t_check *check, char *trimm, t_map_config *map_config,
 	}
 	else if (r[0] == '1' || r[0] == '0')
 	{
+		if (start_end[1])
+			return (0);
 		start_end[0] = 1;
 		char *n=trimi_l9dam(trimm);
 		if (!handel_map(n, map_config))
