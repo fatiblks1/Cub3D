@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   walls.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 09:54:23 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/15 12:36:51 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/15 15:26:04 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,8 @@ void render_wall(t_data *data)
         if (end >= HEIGHT) 
 			end = HEIGHT - 1;
         // pick texture
-        if (data->rays[x].side == 'N') tex = &data->tex_no;
+        if (data->rays[x].side == 'N')
+			tex = &data->tex_no;
         else if (data->rays[x].side == 'S') 
             tex = &data->tex_so;
         else if (data->rays[x].side == 'E') 
