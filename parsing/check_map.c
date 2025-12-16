@@ -79,7 +79,6 @@ char *trimi_l9dam(char *s)
 
     len = ft_strlen(s);
 
-    // Move backward until a non-space is found
     while (len > 0 && (s[len - 1] == ' ' || s[len - 1] == '\t'
         || s[len - 1] == '\n'))
         len--;
@@ -99,6 +98,35 @@ char *trimi_l9dam(char *s)
     return r;
 }
 
+int pars_line_map(char *line,t_map_config *map_config,int *start_end)
+{
+	char *trimm;
+	char *new;
+
+	if (line[0] == '1' || line[0] == '0')
+	{
+		if (start_end[1])
+			return (0);
+		start_end[0] = 1;
+		trimm=trimi_l9dam(line);
+		if (!handel_map(trimm, map_config))
+			return (0);
+	}
+	else
+	{
+		new = trim_line(line);
+		if (!new || !new[0])
+		{
+			if (start_end[0])
+				start_end[1] = 1; // i have to trimm after the map and check after map
+		}
+		else if (start_end[1] || (new && new[0]))
+			return (0);
+	}
+	return (1);
+
+}
+
 int	line_parser(t_check *check, char *trimm, t_map_config *map_config,
 		int *start_end)
 {
@@ -107,9 +135,7 @@ int	line_parser(t_check *check, char *trimm, t_map_config *map_config,
 
 	r = get_word(trimm);
 	if (!r)
-		return (1);
-	
-	
+		return (0);
 	if (!ft_strcmp(r, "NO") || !ft_strcmp(r, "SO") || !ft_strcmp(r, "EA")
 		|| !ft_strcmp(r, "WE") || !ft_strcmp(r, "F") || !ft_strcmp(r, "C"))
 	{

@@ -30,7 +30,7 @@ int	open_file(char *filename)
 		print_str("couldn't open the file.\n");
 		return (0);
 	}
-	if (read(fd, buffer, 1) <= 0)
+	if (read(fd, buffer, 1) < 0)
 	{
 		close(fd);
 		return (0);

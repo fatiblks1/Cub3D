@@ -70,11 +70,6 @@ int	check_mini_map1(t_map_config *map_config, int i, int *count_players,
 	j = 0;
 	while (map_config->map[i][j])
 	{
-		if (!is_map_char(map_config->map[i][j]))
-		{
-			print_str("hh\n");
-			return (0);
-		}
 		if (map_config->map[i][j] == 'N' || map_config->map[i][j] == 'E'
 			|| map_config->map[i][j] == 'S' || map_config->map[i][j] == 'W')
 		{
@@ -97,11 +92,6 @@ int	check_mini_map(t_map_config *map_config)
 	int	count_players;
 	int	len;
 
-	if (!map_config || !map_config->map)
-	{
-		print_str("hh\n");
-		return (0);
-	}
 	i = 0;
 	count_players = 0;
 	while (map_config->map[i])
