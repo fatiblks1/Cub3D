@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   walls.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 09:54:23 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/15 20:41:03 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/12/16 18:08:16 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,14 +31,10 @@ double	find_wall_height(t_data *data, int i)
 
 //textures
 
-// void textures(t_data *data)
-// {
-    
-// }hadi an7t fiha logic d textures
-
 void render_wall(t_data *data)
 {
     int  x;
+    int y;
     int start;
     int end ;
     t_texture *tex;
@@ -65,19 +61,22 @@ void render_wall(t_data *data)
             tex = &data->tex_we;
         // horizontal tex coordinate
         int tex_x = (int)(data->rays[x].wall_x * tex->width);
-        if (tex_x < 0) tex_x = 0;
-        if (tex_x >= tex->width) tex_x = tex->width - 1;
+        if (tex_x < 0) 
+            tex_x = 0;
+        if (tex_x >= tex->width) 
+            tex_x = tex->width - 1;
         // vertical sampling step
         double step = (double)tex->height / wall_height;
         double tex_pos = (start - (HEIGHT - wall_height) / 2) * step;
-        // while mashi for rah mashi cpp hadiiiiiiiiiii :)
-        for (int y = start; y < end; y++)
+        y = start;
+        while (y < end)
         {
             int tex_y = (int)tex_pos;
             tex_pos += step;
             unsigned int *tp = (unsigned int *)tex->addr;
             unsigned int color = tp[tex_y * tex->width + tex_x];//LOMCHKIL D OVERFLOW HNAAAAAAAA
             pixel_put(data, x, y, color);
+            y++;
         }
         x++;
     }

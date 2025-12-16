@@ -5,7 +5,6 @@ int	close_window(t_data *data)
 {
 	mlx_destroy_image(data->mlx, data->img);
 	mlx_destroy_window(data->mlx, data->window);
-	// free mlx
 	exit(1);
 }
 
@@ -38,45 +37,3 @@ int	key_hook(int keycode, t_data *data)
 		data->player.dir_y = 1;
 	return (0);
 }
-
-// int	mouse_hook(int button, int x, int y, t_data *data)
-// {
-//   //bonus
-// }
-
-//******************* MIGHT NEED LATER********************
-// void	background(t_data *data)
-// {
-// 	int x, y;
-
-// 	y = 0;
-// 	while (y < HEIGHT)
-// 	{
-// 		x = 0;
-// 		while (x < WIDTH)
-// 		{
-// 			if (y < HEIGHT / 2)
-// 				pixel_put(data, x, y, 0x87CEEB); // sky
-// 			else
-// 				pixel_put(data, x, y, 0x228B22); // floor
-// 			x++;
-// 		}
-// 		y++;
-// 	}
-// }
-
-// void	draw_vertical_line(t_data *data, int x, int start, int end, int color)
-// {
-// 	int y;
-
-// 	if (start < 0) start = 0;
-// 	if (end >= HEIGHT) end = HEIGHT - 1;
-
-// 	y = start;
-// 	while (y <= end)
-// 	{
-// 		pixel_put(data, x, y, color);
-// 		y++;
-// 	}
-// }
-//**********************************************************

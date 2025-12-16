@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 03:42:18 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/13 03:45:16 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/16 19:54:12 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,6 @@ double	normalize_angle(double angle)
 void	background(t_data *data, t_map_config *config)
 {
 	int x, y;
-	
 	(void)config;
 	y = 0;
 	while (y < HEIGHT)
@@ -80,4 +79,9 @@ void	background(t_data *data, t_map_config *config)
 		}
 		y++;
 	}
+}
+
+double	get_distance(double x, double y)
+{
+	return (sqrt(pow(x, 2) + pow(y, 2)));
 }

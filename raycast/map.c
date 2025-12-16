@@ -1,6 +1,6 @@
 
 #include "../cub3d.h"
- 
+
 void	draw_player(t_data *data, int xc, int yc, int r, int color)
 {
 	int	y;
@@ -20,37 +20,36 @@ void	draw_player(t_data *data, int xc, int yc, int r, int color)
 	}
 }
 
-
-char orientation(int side, int i, t_data *data)
+char	orientation(int side, int i, t_data *data)
 {
-	double angle;
+	double	angle;
 
 	angle = normalize_angle(data->rays[i].angle);
-	if (side == 0) //vertical
+	if (side == 0)
 	{
 		if (cos(angle) > 0)
-			return 'E';
+			return ('E');
 		else
-			return 'W';
+			return ('W');
 	}
-	else //horz
+	else // horz
 	{
 		if (sin(angle) > 0)
-			return 'S';
+			return ('S');
 		else
-			return 'N';
+			return ('N');
 	}
 	return ('X');
 }
 
-//minimap
-void	display_map(t_data *data) 
+// minimap
+void	display_map(t_data *data)
 {
-	int x;
-	int y;
-	int i;
-	int j;
-	int color;
+	int	x;
+	int	y;
+	int	i;
+	int	j;
+	int	color;
 
 	y = 0;
 	while (data->map[y])
@@ -68,7 +67,7 @@ void	display_map(t_data *data)
 				j = 0;
 				while (j < CELL)
 				{
-					// pixel_put(data, x * CELL + j, y * CELL + i, color); 
+					pixel_put(data, x * CELL + j, y * CELL + i, color);
 					j++;
 				}
 				i++;
@@ -77,7 +76,7 @@ void	display_map(t_data *data)
 		}
 		y++;
 	}
-	// draw_player(data, data->player.x * CELL, data->player.y * CELL, 2,
-		// 0xFF0000);
+	draw_player(data, data->player.x * CELL, data->player.y * CELL, 2,
+	0xFF0000);
 	cast_all_rays(data);
 }

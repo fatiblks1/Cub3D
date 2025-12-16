@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/15 12:35:12 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/16 20:07:39 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,6 @@
 # define RIGHT 124
 
 # define FOV (M_PI / 8)
-# define RAY_COUNT 2000
 
 typedef struct s_gc
 {
@@ -122,8 +121,20 @@ typedef struct s_texture
     int     endian;
 }   t_texture;
 
-
-///
+//dda shit
+typedef struct s_dda
+{
+	double dir_X;
+	double dir_Y;
+	int map_X;
+	int map_Y;
+	double delta_X;
+	double delta_Y;
+	double sideDistX;
+    double sideDistY;
+	
+	
+} t_dda;
 
 
 
@@ -139,16 +150,14 @@ typedef struct s_data
 	int				endian;
 	char			**map;
 	t_player		player;
-	t_rays			rays[RAY_COUNT];
+	t_rays			rays[WIDTH];
 	t_map_config	config;
-	
 
 	//textures
 	t_texture   tex_no;
 	t_texture   tex_so;
 	t_texture   tex_we;
 	t_texture   tex_ea;
-	//
 
 }					t_data;
 
@@ -158,8 +167,6 @@ typedef struct s_data
 //TEXTURES
 
 void load_textures(t_data *data);
-
-///
 
 // libft
 int					ft_strlen(char *s);
@@ -217,4 +224,5 @@ void    cast_all_rays(t_data *data);
 int					game(t_data *data, t_map_config *config);
 void	bresenham_algo(t_data *data, int x0, int y0, int x1, int y1, int color);
 char orientation(int side, int i, t_data *data);
+double get_distance(double x, double y);
 #endif
