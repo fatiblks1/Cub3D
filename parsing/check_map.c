@@ -98,6 +98,22 @@ char *trimi_l9dam(char *s)
     return r;
 }
 
+int check_line(char *line)
+{
+	int i;
+
+	i = 0;
+	while (line[i])
+	{
+		if(line[i] == '1' || line[i] == '0' || line[i] == ' ' || line[i] == 'N' || line[i] == 'E'
+			|| line[i] == 'S' || line[i] == 'W' || line[i] == '\n')
+				i++;
+		else
+			return(0);
+	}
+	return(1);
+}
+
 int pars_line_map(char *line,t_map_config *map_config,int *start_end)
 {
 	char *trimm;
@@ -105,10 +121,13 @@ int pars_line_map(char *line,t_map_config *map_config,int *start_end)
 
 	if (line[0] == '1' || line[0] == '0')
 	{
+		
 		if (start_end[1])
 			return (0);
 		start_end[0] = 1;
 		trimm=trimi_l9dam(line);
+		if(!check_line(line))
+			return(0);
 		if (!handel_map(trimm, map_config))
 			return (0);
 	}
@@ -124,16 +143,17 @@ int pars_line_map(char *line,t_map_config *map_config,int *start_end)
 			return (0);
 	}
 	return (1);
-
 }
 
-int	line_parser(t_check *check, char *trimm, t_map_config *map_config,
+
+
+int	line_parser(t_check *check, char *line, t_map_config *map_config,
 		int *start_end)
 {
 	char	*path;
 	char	*r;
 
-	r = get_word(trimm);
+	r = get_word(line);
 	if (!r)
 		return (0);
 	if (!ft_strcmp(r, "NO") || !ft_strcmp(r, "SO") || !ft_strcmp(r, "EA")
@@ -141,30 +161,15 @@ int	line_parser(t_check *check, char *trimm, t_map_config *map_config,
 	{
 		if (start_end[0])
 			return (0);
-		path = get_path(trimm);
+		path = get_path(line);
 		
 		if (!path || !handel_directions_colors(r, path, check, map_config))
 			return (0);
 	}
-	else if (r[0] == '1' || r[0] == '0')
-	{
-		if (start_end[1])
-			return (0);
-		start_end[0] = 1;
-		char *n=trimi_l9dam(trimm);
-		if (!handel_map(n, map_config))
-			return (0);
-	}
 	else
 	{
-		char *new = trim_line(trimm);
-		if (!new || !new[0])
-		{
-			if (start_end[0])
-				start_end[1] = 1; // i have to trimm after the map and check after map
-		}
-		else if (start_end[1] || (new && new[0]))
-			return (0);
+		if(!pars_line_map(line,map_config,start_end))
+			return(0);
 	}
 	return (1);
 }
