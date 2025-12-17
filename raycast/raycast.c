@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 03:45:54 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/16 20:07:10 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/17 18:58:16 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,11 +120,11 @@ void	cast_all_rays(t_data *data)
 		data->rays[i].hitY = hit.y;
 		data->rays[i].side = orientation(hit.side, i, data);
 		data->rays[i].distance = get_distance(hit.x - data->player.x * CELL,
-				hit.y - data->player.y * CELL);
-		if (data->rays[i].side == 'N' || data->rays[i].side == 'S') // TEXTURES
-			data->rays[i].wall_x = fmod(hit.x, CELL) / CELL;
+				hit.y - data->player.y * CELL);	
+		if(data->rays[i].side == 'N' || data->rays[i].side == 'S')
+			data->rays[i].wall_x = fmod(hit.x,CELL) / CELL;
 		else
-			data->rays[i].wall_x = fmod(hit.y, CELL) / CELL;
+			data->rays[i].wall_x = fmod(hit.y,CELL) / CELL;
 		i++;
 	}
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/16 20:07:39 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/17 18:21:13 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,8 @@ typedef struct s_check
 	int				ea;
 	int				f;
 	int				c;
+	
+	int	*start_end;
 }					t_check;
 ////////////********RAYCASTING**********///////////
 typedef struct s_player
@@ -202,9 +204,8 @@ int					handel_directions_colors1(char *r, char *path,
 						t_check *check, t_map_config *map_config);
 int					handel_directions_colors(char *r, char *path,
 						t_check *check, t_map_config *map_config);
-int					line_parser(t_check *check, char *trimm,
-						t_map_config *map_config, int *start_end);
-void				initialize(t_check *check, int *start_end);
+int					line_parser(t_check *check, char *trimm,t_map_config *map_config);
+void				initialize(t_check *check);
 
 char				*get_next_line(int fd);
 void				*gar_coll(int size, char flag);

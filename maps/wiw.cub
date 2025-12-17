@@ -1,11 +1,13 @@
+
+
 C 99,99,99
 F 76,76,76
 
 NO textures/2.xpm
 SO textures/2.xpm
 WE textures/up.xpm
-    EA textures/up.xpm
-
+    
+EA textures/up.xpm
 
 
 1111111111111111111

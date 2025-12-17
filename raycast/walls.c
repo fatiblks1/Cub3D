@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   walls.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 09:54:23 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/16 18:08:16 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/17 18:54:19 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,15 +70,21 @@ void render_wall(t_data *data)
         double tex_pos = (start - (HEIGHT - wall_height) / 2) * step;
         y = start;
         while (y < end)
-        {
-            int tex_y = (int)tex_pos;
-            tex_pos += step;
-            unsigned int *tp = (unsigned int *)tex->addr;
-            unsigned int color = tp[tex_y * tex->width + tex_x];//LOMCHKIL D OVERFLOW HNAAAAAAAA
-            pixel_put(data, x, y, color);
-            y++;
-        }
-        x++;
-    }
+		{
+			int tex_y;
+
+			tex_y = (int)tex_pos;
+			tex_pos += step;
+			if (tex_y < 0)
+				tex_y = 0;
+			if (tex_y >= tex->height)
+				tex_y = tex->height - 1;
+			unsigned int *tp = (unsigned int *)tex->addr;
+			unsigned int color = tp[tex_y * tex->width + tex_x];
+			pixel_put(data, x, y, color);
+			y++;
+		}
+			x++;
+	}
 }
 

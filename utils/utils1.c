@@ -98,10 +98,10 @@ int	check_color(char *color, int *value)
 	return (1);
 }
 
-void	initialize(t_check *check, int *start_end)
+void	initialize(t_check *check)
 {
-	start_end[0] = 0;
-	start_end[1] = 0;
+	check->start_end[0] = 0;
+	check->start_end[1] = 0;
 	check->we = 0;
 	check->so = 0;
 	check->no = 0;

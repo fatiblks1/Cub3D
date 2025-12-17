@@ -10,11 +10,10 @@ int	is_map_char(char c)
 }
 
 
-void rectangle_map(t_map_config *map_config)
+int get_max_width(t_map_config *map_config)
 {
 	int i;
 	int max_width;
-	char *new_line;
 	int current_len;
 
 	max_width = 0;
@@ -26,6 +25,17 @@ void rectangle_map(t_map_config *map_config)
 			max_width = current_len;
 		i++;
 	}
+	return(max_width);
+}
+
+void rectangle_map(t_map_config *map_config)
+{
+	int i;
+	int max_width;
+	char *new_line;
+	int current_len;
+
+	max_width = get_max_width(map_config);
 	i = 0;
 	while (i < map_config->height)
 	{

@@ -114,43 +114,49 @@ int check_line(char *line)
 	return(1);
 }
 
-int pars_line_map(char *line,t_map_config *map_config,int *start_end)
-{
-	char *trimm;
-	char *new;
 
-	if (line[0] == '1' || line[0] == '0')
-	{
-		
-		if (start_end[1])
+int pars1(char *r,char *line,t_check *check,t_map_config *map_config)
+{
+	char *path;
+
+	if (check->start_end[0])
 			return (0);
-		start_end[0] = 1;
-		trimm=trimi_l9dam(line);
-		if(!check_line(line))
-			return(0);
-		if (!handel_map(trimm, map_config))
-			return (0);
-	}
-	else
-	{
-		new = trim_line(line);
-		if (!new || !new[0])
-		{
-			if (start_end[0])
-				start_end[1] = 1; // i have to trimm after the map and check after map
-		}
-		else if (start_end[1] || (new && new[0]))
-			return (0);
-	}
-	return (1);
+	path = get_path(line);
+	if (!path || !handel_directions_colors(r, path, check, map_config))
+		return (0);
+	return(1);
 }
 
-
-
-int	line_parser(t_check *check, char *line, t_map_config *map_config,
-		int *start_end)
+int pars2(char *line,t_check *check,t_map_config *map_config)
 {
-	char	*path;
+	char *n;
+
+	if (check->start_end[1])
+		return (0);
+	check->start_end[0] = 1;
+	n=trimi_l9dam(line);
+	if(!check_line(n))
+		return(0);
+	if (!handel_map(n, map_config))
+		return (0);
+	return(1);
+}
+
+int pars3(char *line,t_check *check)
+{
+	char *new = trim_line(line);
+	if (!new || !new[0])
+	{
+		if (check->start_end[0])
+			check->start_end[1] = 1; // i have to trimm after the map and check after map
+	}
+	else if (check->start_end[1] || (new && new[0]))
+		return (0);
+	return(1);
+}
+
+int	line_parser(t_check *check, char *line, t_map_config *map_config)
+{
 	char	*r;
 
 	r = get_word(line);
@@ -159,32 +165,34 @@ int	line_parser(t_check *check, char *line, t_map_config *map_config,
 	if (!ft_strcmp(r, "NO") || !ft_strcmp(r, "SO") || !ft_strcmp(r, "EA")
 		|| !ft_strcmp(r, "WE") || !ft_strcmp(r, "F") || !ft_strcmp(r, "C"))
 	{
-		if (start_end[0])
-			return (0);
-		path = get_path(line);
-		
-		if (!path || !handel_directions_colors(r, path, check, map_config))
-			return (0);
+		if(!pars1(r,line,check,map_config))
+			return(0);
+	}
+	else if (r[0] == '1' || r[0] == '0')
+	{
+		if(!pars2(line,check,map_config))
+			return(0);
 	}
 	else
 	{
-		if(!pars_line_map(line,map_config,start_end))
+		if(!pars3(line,check))
 			return(0);
 	}
 	return (1);
 }
 
+
+
 int	check_map(int fd, t_map_config *map_config)
 {
 	char	*line;
 	t_check	check;
-	int		start_end[2];
 
 	line = get_next_line(fd);
-	initialize(&check, start_end);
+	initialize(&check);
 	while (line)
 	{
-		if (!line_parser(&check, line, map_config, start_end))
+		if (!line_parser(&check, line, map_config))
 			return (0);
 		line = get_next_line(fd);
 	}
