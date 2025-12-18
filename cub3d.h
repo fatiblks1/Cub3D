@@ -104,24 +104,24 @@ typedef struct s_rays
 	double			hitY;
 	char			side;
 	
-	//textures
 	double wall_x;
-	//
+
 }					t_rays;
 
 
 
-//textures
 typedef struct s_texture
 {
-    void    *img;
-    char    *addr;
-    int     width;
-    int     height;
-    int     bpp;
-    int     line_size;
-    int     endian;
-}   t_texture;
+	void *img;
+	char *addr;
+	int width;
+	int height;
+	int bpp;
+	int line_size;
+	int endian;
+}
+
+
 
 //dda shit
 typedef struct s_dda
@@ -155,20 +155,18 @@ typedef struct s_data
 	t_rays			rays[WIDTH];
 	t_map_config	config;
 
-	//textures
-	t_texture   tex_no;
-	t_texture   tex_so;
-	t_texture   tex_we;
-	t_texture   tex_ea;
 
+	t_texture tex_no;
+	t_texture tex_so;
+	t_texture tex_we;
+	t_texture tex_ea;
 }					t_data;
 
 ////////////////***********************//////////////
 
 
-//TEXTURES
 
-void load_textures(t_data *data);
+
 
 // libft
 int					ft_strlen(char *s);
@@ -206,6 +204,11 @@ int					handel_directions_colors(char *r, char *path,
 						t_check *check, t_map_config *map_config);
 int					line_parser(t_check *check, char *trimm,t_map_config *map_config);
 void				initialize(t_check *check);
+
+
+
+void load_textures(t_data *data);
+
 
 char				*get_next_line(int fd);
 void				*gar_coll(int size, char flag);

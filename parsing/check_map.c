@@ -69,34 +69,61 @@ int	handel_map(char *line, t_map_config *map_config)
 
 //i have to redo  it
 
+// char *trimi_l9dam(char *s)
+// {
+//     int len;
+//     char *r;
+
+//     if (!s)
+//         return NULL;
+
+//     len = ft_strlen(s);
+
+//     while (len > 0 && (s[len - 1] == ' ' || s[len - 1] == '\t'
+//         || s[len - 1] == '\n'))
+//         len--;
+
+//     r = gar_coll(len + 1, 'a');
+//     if (!r)
+//         return NULL;
+
+//     int i = 0;
+//     while (i < len)
+//     {
+//         r[i] = s[i];
+//         i++;
+//     }
+//     r[i] = '\0';
+
+//     return r;
+// }
+
+
+
 char *trimi_l9dam(char *s)
 {
-    int len;
-    char *r;
+	int len;
+	char *r;
+	int i;
 
-    if (!s)
-        return NULL;
-
-    len = ft_strlen(s);
-
-    while (len > 0 && (s[len - 1] == ' ' || s[len - 1] == '\t'
-        || s[len - 1] == '\n'))
-        len--;
-
-    r = gar_coll(len + 1, 'a');
-    if (!r)
-        return NULL;
-
-    int i = 0;
-    while (i < len)
-    {
-        r[i] = s[i];
-        i++;
-    }
-    r[i] = '\0';
-
-    return r;
+	if(!s)
+		return(NULL);
+	len = ft_strlen(s);
+	while (len > 0 && (s[len - 1] == ' ' || s[len - 1] == '\t' || s[len - 1] == '\n'))
+		len--;
+	r = gar_coll(len + 1,'a');
+	if(!r)
+		return(NULL);
+	i = 0;
+	while (i < len)
+	{
+		r[i] = s[i];
+		i++;
+	}
+	r[i] = '\0';
+	return(r);
 }
+
 
 int check_line(char *line)
 {
