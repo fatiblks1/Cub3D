@@ -1,3 +1,17 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   check_map.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/19 16:12:07 by fbelkass          #+#    #+#             */
+/*   Updated: 2025/12/19 16:12:07 by fbelkass         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+
+
 
 #include "../cub3d.h"
 
@@ -57,7 +71,6 @@ int	handel_directions_colors(char *r, char *path, t_check *check,
 
 int	handel_map(char *line, t_map_config *map_config)
 {
-	/// trim last spaces
 	if (line && line[0] == '\n')
 		return (1);
 	map_config->map = add_line_to_map(&map_config->height, line,
@@ -66,38 +79,6 @@ int	handel_map(char *line, t_map_config *map_config)
 		return (0);
 	return (1);
 }
-
-//i have to redo  it
-
-// char *trimi_l9dam(char *s)
-// {
-//     int len;
-//     char *r;
-
-//     if (!s)
-//         return NULL;
-
-//     len = ft_strlen(s);
-
-//     while (len > 0 && (s[len - 1] == ' ' || s[len - 1] == '\t'
-//         || s[len - 1] == '\n'))
-//         len--;
-
-//     r = gar_coll(len + 1, 'a');
-//     if (!r)
-//         return NULL;
-
-//     int i = 0;
-//     while (i < len)
-//     {
-//         r[i] = s[i];
-//         i++;
-//     }
-//     r[i] = '\0';
-
-//     return r;
-// }
-
 
 
 char *trimi_l9dam(char *s)

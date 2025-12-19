@@ -41,13 +41,17 @@ void	print_map(t_map_config *map_config)
 		i++;
 	}
 }
+void f()
+{
+	system("leaks cub3D");
+}
 
 int	main(int argc, char **argv)
 {
 	t_map_config	map_config;
 	t_data data;
 	int				fd;
-
+	atexit(f);
 	if (argc != 2)
 	{
 		print_str("Usage: ./cub3d <map.cub>\n");

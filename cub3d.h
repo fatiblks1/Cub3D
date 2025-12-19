@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/17 18:21:13 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/12/19 16:24:39 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,7 +119,7 @@ typedef struct s_texture
 	int bpp;
 	int line_size;
 	int endian;
-}
+} t_texture;
 
 
 
@@ -154,7 +154,15 @@ typedef struct s_data
 	t_player		player;
 	t_rays			rays[WIDTH];
 	t_map_config	config;
+	
 
+	//
+	
+	int start;
+    int end;
+    double wall_height;
+	
+	//
 
 	t_texture tex_no;
 	t_texture tex_so;
