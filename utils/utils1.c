@@ -98,47 +98,4 @@ int	check_color(char *color, int *value)
 	return (1);
 }
 
-void	initialize(t_check *check)
-{
-	check->start_end[0] = 0;
-	check->start_end[1] = 0;
-	check->we = 0;
-	check->so = 0;
-	check->no = 0;
-	check->ea = 0;
-	check->f = 0;
-	check->c = 0;
-}
 
-
-void	*ft_memset(void *pointer, int value, int count)
-{
-	int	i;
-
-	i = 0;
-	while (i < count)
-	{
-		((unsigned char *)pointer)[i] = (unsigned char)value;
-		i++;
-	}
-	return (pointer);
-}
-
-
-void	*ft_memcpy(void *dest, void *src, int n)
-{
-	int	i;
-
-	i = 0;
-	if (!dest && !src)
-		return (NULL);
-	if (dest != src)
-	{
-		while (i < n)
-		{
-			((char *)dest)[i] = ((char *)src)[i];
-			i++;
-		}
-	}
-	return (dest);
-}

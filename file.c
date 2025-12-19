@@ -34,5 +34,41 @@ void draw_wall_column(t_data *data, int x,t_texture *tex, int tex_x)
 	unsigned int *tp;
 
 	step = (double)tex->height / data->wall_height;
-	
+	tex_pos = (data->start - (HEIGHT - data->wall_height) / 2) * step;
+	y = data->start;
+	tp = (unsigned int *)tex->addr;
+	while(y < data->end)
+	{
+		tex_y = (int)tex_pos;
+		tex_pos += step;
+		if(tex_y < 0)
+			tex_y = 0;
+		if(tex_y >= tex->height)
+			tex_y = tex->height - 1;
+		pixel_put(data,x,y,tp[tex_y * tex->width + tex_x]);
+		y++;
+	}
 }
+
+void render_wall(t_data *data)
+{
+	int x;
+	int tex_x;
+	t_texture *tex;
+
+	x = 0;
+	while(x < WIDTH)
+	{
+		data->wall_height = find_wall_height(data,x);
+		data->start = (HEIGHT / 2) - (data->wall_height / 2);
+		data->end = (HEIGHT / 2) + (data->wall_height / 2);
+		if(data->start < 0)
+			data->start = 0;
+		if(data->end >= HEIGHT)
+			data->end = HEIGHT - 1;
+		tex = get_wall_texture(data,x,&tex_x);
+		draw_wall_column(data,x,tex,tex_x);
+		x++;
+	}
+}
+

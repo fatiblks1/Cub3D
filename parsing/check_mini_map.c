@@ -13,13 +13,6 @@
 
 #include "../cub3d.h"
 
-int	is_map_char(char c)
-{
-	if (c == '1' || c == '0' || c == 'N' || c == 'S' || c == 'E' || c == 'W'
-		|| c == ' ')
-		return (1);
-	return (0);
-}
 
 
 int get_max_width(t_map_config *map_config)

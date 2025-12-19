@@ -64,3 +64,38 @@ char	**add_line_to_map(int *height, char *line, char **map)
 	(*height)++;
 	return (tmp);
 }
+
+
+void	*ft_memset(void *pointer, int value, int count)
+{
+	int	i;
+
+	i = 0;
+	while (i < count)
+	{
+		((unsigned char *)pointer)[i] = (unsigned char)value;
+		i++;
+	}
+	return (pointer);
+}
+
+
+void	*ft_memcpy(void *dest, void *src, int n)
+{
+	int	i;
+
+	i = 0;
+	if (!dest && !src)
+		return (NULL);
+	if (dest != src)
+	{
+		while (i < n)
+		{
+			((char *)dest)[i] = ((char *)src)[i];
+			i++;
+		}
+	}
+	return (dest);
+}
+
+

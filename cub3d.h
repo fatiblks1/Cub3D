@@ -205,14 +205,14 @@ int					check_path(char *path);
 int					check_color(char *color, int *value);
 char				**add_line_to_map(int *height, char *line, char **map);
 int					handel_map(char *line, t_map_config *map_config);
-int					handel_map(char *line, t_map_config *map_config);
 int					handel_directions_colors1(char *r, char *path,
 						t_check *check, t_map_config *map_config);
 int					handel_directions_colors(char *r, char *path,
 						t_check *check, t_map_config *map_config);
 int					line_parser(t_check *check, char *trimm,t_map_config *map_config);
 void				initialize(t_check *check);
-
+char *trimi_l9dam(char *s);
+int check_line(char *line);
 
 
 void load_textures(t_data *data);
