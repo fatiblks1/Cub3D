@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 03:42:18 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/16 19:54:12 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/20 01:36:39 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,4 +84,30 @@ void	background(t_data *data, t_map_config *config)
 double	get_distance(double x, double y)
 {
 	return (sqrt(pow(x, 2) + pow(y, 2)));
+}
+
+void	check_side(t_data *data, t_dda *var)
+{
+	if (var->dir_x < 0)
+	{
+		var->step_x = -1;                                             
+			// movement dir
+		var->side_dist_x = (data->player.x - var->map_x) * var->delta_x;
+			// dist mn awal grid
+	}
+	else
+	{
+		var->step_x = 1;
+		var->side_dist_x = (var->map_x + 1.0 - data->player.x) * var->delta_x;
+	}
+	if (var->dir_y < 0)
+	{
+		var->step_y = -1;
+		var->side_dist_y = (data->player.y - var->map_y) * var->delta_y;
+	}
+	else
+	{
+		var->step_y = 1;
+		var->side_dist_y = (var->map_y + 1.0 - data->player.y) * var->delta_y;
+	}
 }

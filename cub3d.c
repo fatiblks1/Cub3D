@@ -1,6 +1,7 @@
 
 #include "cub3d.h"
-//print the map config
+
+// print the map config
 void	print_map(t_map_config *map_config)
 {
 	int	i;
@@ -41,7 +42,7 @@ void	print_map(t_map_config *map_config)
 		i++;
 	}
 }
-void f()
+void	f(void)
 {
 	system("leaks cub3D");
 }
@@ -49,9 +50,10 @@ void f()
 int	main(int argc, char **argv)
 {
 	t_map_config	map_config;
-	t_data data;
+	t_data			data;
 	int				fd;
-	atexit(f);
+
+	// atexit(f);
 	if (argc != 2)
 	{
 		print_str("Usage: ./cub3d <map.cub>\n");
@@ -90,15 +92,13 @@ int	main(int argc, char **argv)
 	}
 	print_map(&map_config);
 	print_str("Mini-map validation passed.\n");
-	//raycast(data);
-	init_window(&data , &map_config);
-	init_player(&data , &map_config);
-    mlx_loop_hook(data.mlx, game, &data);
-    mlx_loop(data.mlx);
+	// raycast(data);
+	init_window(&data, &map_config);
+	init_player(&data, &map_config);
+	mlx_loop_hook(data.mlx, game, &data);
+	mlx_loop(data.mlx);
 	////
 	gar_coll(0, 'f');
 	close(fd);
-	
 	return (0);
 }
-

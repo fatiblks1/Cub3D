@@ -1,25 +1,6 @@
 
 #include "../cub3d.h"
 
-void	draw_player(t_data *data, int xc, int yc, int r, int color)
-{
-	int	y;
-	int	x;
-
-	y = -r;
-	while (y <= r)
-	{
-		x = -r;
-		while (x <= r)
-		{
-			if (x * x + y * y <= r * r)
-				pixel_put(data, xc + x, yc + y, color);
-			x++;
-		}
-		y++;
-	}
-}
-
 char	orientation(int side, int i, t_data *data)
 {
 	double	angle;
@@ -32,7 +13,7 @@ char	orientation(int side, int i, t_data *data)
 		else
 			return ('W');
 	}
-	else // horz
+	else
 	{
 		if (sin(angle) > 0)
 			return ('S');
@@ -56,7 +37,7 @@ void	display_map(t_data *data)
 	{
 		x = 0;
 		while (data->map[y][x])
-		{
+		{`
 			if (data->map[y][x] == '1')
 				color = 0x006400;
 			else
@@ -76,7 +57,7 @@ void	display_map(t_data *data)
 		}
 		y++;
 	}
-	draw_player(data, data->player.x * CELL, data->player.y * CELL, 2,
-	0xFF0000);
+	// draw_player(data, data->player.x * CELL, data->player.y * CELL, 2,
+		// 0xFF0000);
 	cast_all_rays(data);
 }

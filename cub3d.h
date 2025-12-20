@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/19 16:24:39 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/12/20 01:34:34 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,11 +17,11 @@
 # include <limits.h>
 # include <math.h>
 # include <mlx.h>
+# include <stdbool.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <sys/time.h>
 # include <unistd.h>
-# include <stdbool.h>
 
 # define TITLE "cub3D"
 # define WIDTH 1400
@@ -73,8 +73,8 @@ typedef struct s_check
 	int				ea;
 	int				f;
 	int				c;
-	
-	int	*start_end;
+
+	int				*start_end;
 }					t_check;
 ////////////********RAYCASTING**********///////////
 typedef struct s_player
@@ -82,10 +82,10 @@ typedef struct s_player
 	double			x;
 	double			y;
 	double			speed;
-	double			rotSpeed;
+	double			rot_speed;
 	double			dir_x;
 	double			dir_y;
-	double			rotationAngle;
+	double			rotation_angle;
 
 }					t_player;
 
@@ -100,45 +100,39 @@ typedef struct s_rays
 {
 	double			angle;
 	double			distance;
-	double			hitX;
-	double			hitY;
+	double			hitx;
+	double			hity;
 	char			side;
-	
-	double wall_x;
+	double			wall_x;
 
 }					t_rays;
 
-
-
 typedef struct s_texture
 {
-	void *img;
-	char *addr;
-	int width;
-	int height;
-	int bpp;
-	int line_size;
-	int endian;
-} t_texture;
+	void			*img;
+	char			*addr;
+	int				width;
+	int				height;
+	int				bpp;
+	int				line_size;
+	int				endian;
+}					t_texture;
 
-
-
-//dda shit
+// dda shit
 typedef struct s_dda
 {
-	double dir_X;
-	double dir_Y;
-	int map_X;
-	int map_Y;
-	double delta_X;
-	double delta_Y;
-	double sideDistX;
-    double sideDistY;
-	
-	
-} t_dda;
+	double			dir_x;
+	double			dir_y;
+	int				map_x;
+	int				map_y;
+	double			delta_x;
+	double			delta_y;
+	double			side_dist_x;
+	double			side_dist_y;
+	int				step_x;
+	int				step_y;
 
-
+}					t_dda;
 
 // mlx data
 typedef struct s_data
@@ -154,27 +148,16 @@ typedef struct s_data
 	t_player		player;
 	t_rays			rays[WIDTH];
 	t_map_config	config;
-	
-
-	//
-	
-	int start;
-    int end;
-    double wall_height;
-	
-	//
-
-	t_texture tex_no;
-	t_texture tex_so;
-	t_texture tex_we;
-	t_texture tex_ea;
+	int				start;
+	int				end;
+	double			wall_height;
+	t_texture		tex_no;
+	t_texture		tex_so;
+	t_texture		tex_we;
+	t_texture		tex_ea;
 }					t_data;
 
 ////////////////***********************//////////////
-
-
-
-
 
 // libft
 int					ft_strlen(char *s);
@@ -209,14 +192,13 @@ int					handel_directions_colors1(char *r, char *path,
 						t_check *check, t_map_config *map_config);
 int					handel_directions_colors(char *r, char *path,
 						t_check *check, t_map_config *map_config);
-int					line_parser(t_check *check, char *trimm,t_map_config *map_config);
+int					line_parser(t_check *check, char *trimm,
+						t_map_config *map_config);
 void				initialize(t_check *check);
-char *trimi_l9dam(char *s);
-int check_line(char *line);
+char				*trimi_l9dam(char *s);
+int					check_line(char *line);
 
-
-void load_textures(t_data *data);
-
+void				load_textures(t_data *data);
 
 char				*get_next_line(int fd);
 void				*gar_coll(int size, char flag);
@@ -228,13 +210,15 @@ void				display_map(t_data *data);
 void				init_window(t_data *data, t_map_config *t_map_config);
 void				init_player(t_data *data, t_map_config *s_map_config);
 void				pixel_put(t_data *data, int x, int y, int color);
-double	normalize_angle(double angle);
+double				normalize_angle(double angle);
 char				wall_orientation(t_data *data, int i);
 void				background(t_data *data, t_map_config *config);
 void				render_wall(t_data *data);
-void    cast_all_rays(t_data *data);
+void				cast_all_rays(t_data *data);
 int					game(t_data *data, t_map_config *config);
-void	bresenham_algo(t_data *data, int x0, int y0, int x1, int y1, int color);
-char orientation(int side, int i, t_data *data);
-double get_distance(double x, double y);
+void				bresenham_algo(t_data *data, int x0, int y0, int x1, int y1,
+						int color);
+char				orientation(int side, int i, t_data *data);
+double				get_distance(double x, double y);
+void				check_side(t_data *data, t_dda *var);
 #endif

@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 09:54:51 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/16 20:05:49 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/20 01:12:10 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,11 +18,12 @@ void	update_frame(t_data *data)
 	double	pos_x;
 	double	pos_y;
 
-	data->player.rotationAngle += data->player.dir_y * data->player.rotSpeed;
+	data->player.rotation_angle += data->player.dir_y * data->player.rot_speed;
 	move_step = data->player.dir_x * data->player.speed;
-	pos_x = data->player.x + cos(data->player.rotationAngle) * move_step;
-	pos_y = data->player.y + sin(data->player.rotationAngle) * move_step;
-	if (pos_y < 0 || pos_y >= data->config.height || pos_x < 0 || pos_x >= data->config.width)
+	pos_x = data->player.x + cos(data->player.rotation_angle) * move_step;
+	pos_y = data->player.y + sin(data->player.rotation_angle) * move_step;
+	if (pos_y < 0 || pos_y >= data->config.height || pos_x < 0
+		|| pos_x >= data->config.width)
 		return ;
 	if (data->map[(int)pos_y][(int)pos_x] != '1')
 	{

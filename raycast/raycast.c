@@ -3,102 +3,85 @@
 /*                                                        :::      ::::::::   */
 /*   raycast.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 03:45:54 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/17 20:03:18 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/12/20 01:20:39 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
-void dda_init(t_data *data, t_dda *var, double angle)
+void	dda_init(t_data *data, t_dda *var, double angle)
 {
-    var->dir_X = cos(angle);
-    var->dir_Y = sin(angle);
-    var->map_X = (int)data->player.x;
-    var->map_Y = (int)data->player.y;
-    var->delta_X = fabs(1 / var->dir_X);
-    var->delta_Y = fabs(1 / var->dir_Y);
-    var->sideDistX = 0;
-    var->sideDistY = 0;
+	var->dir_x = cos(angle);
+	var->dir_y = sin(angle);
+	var->map_x = (int)data->player.x;
+	var->map_y = (int)data->player.y;
+	var->delta_x = fabs(1 / var->dir_x);
+	var->delta_y = fabs(1 / var->dir_y);
+	var->side_dist_x = 0;
+	var->side_dist_y= 0;
+	var->step_x = 0;
+	var->step_y = 0;
 }
 
-t_point hit_point(t_data *data, t_dda *var, int side)
+t_point	hit_point(t_data *data, t_dda *var, int side)
 {
-    t_point hit;
+	t_point	hit;
 
-    if (side == 0)
-        hit.x = (data->player.x + (var->sideDistX - var->delta_X) * var->dir_X) * CELL;
-    else
-        hit.x = (data->player.x + (var->sideDistY - var->delta_Y) * var->dir_X) * CELL;
-
-    if (side == 0)
-        hit.y = (data->player.y + (var->sideDistX - var->delta_X) * var->dir_Y) * CELL;
-    else
-        hit.y = (data->player.y + (var->sideDistY - var->delta_Y) * var->dir_Y) * CELL;
-	hit.side= side;
-    return (hit);
-    
+	if (side == 0)
+		hit.x = (data->player.x + (var->side_dist_x - var->delta_x) * var->dir_x)
+			* CELL;
+	else
+		hit.x = (data->player.x + (var->side_dist_y - var->delta_y) * var->dir_x)
+			* CELL;
+	if (side == 0)
+		hit.y = (data->player.y + (var->side_dist_x - var->delta_x) * var->dir_y)
+			* CELL;
+	else
+		hit.y = (data->player.y + (var->side_dist_y - var->delta_y) * var->dir_y)
+			* CELL;
+	hit.side = side;
+	return (hit);
 }
 
-int dda_loop(t_data *data, t_dda *var)
+int	dda_loop(t_data *data, t_dda *var)
 {
-    int hit;
-    int side;
-    int stepX;
-    int stepY;
+	int	hit;
+	int	side;
 
-    hit = 0;
-    side = 0;
-    if (var->dir_X < 0)
-    {
-        stepX = -1;//movement dir
-        var->sideDistX = (data->player.x - var->map_X) * var->delta_X;//dist mn awal grid
-    }
-    else
-    {
-        stepX = 1;
-        var->sideDistX = (var->map_X + 1.0 - data->player.x) * var->delta_X;
-    }
-    if (var->dir_Y < 0)
-    {
-        stepY = -1;
-        var->sideDistY = (data->player.y - var->map_Y) * var->delta_Y;
-    }
-    else
-    {
-        stepY = 1;
-        var->sideDistY = (var->map_Y + 1.0 - data->player.y) * var->delta_Y;
-    }
-    while (!hit)
-    {
-        if (var->sideDistX < var->sideDistY)
-        {
-            var->sideDistX += var->delta_X;
-            var->map_X += stepX;
-            side = 0;
-        }
-        else
-        {
-            var->sideDistY += var->delta_Y;
-            var->map_Y += stepY;
-            side = 1;
-        }
-        if (data->map[var->map_Y][var->map_X] == '1')
-            hit = 1;
-    }
-    return (side);
+	hit = 0;
+	side = 0;
+	check_side(data, var);
+	while (!hit)
+	{
+		if (var->side_dist_x < var->side_dist_y)
+		{
+			var->side_dist_x += var->delta_x;
+			var->map_x += var->step_x;
+			side = 0;
+		}
+		else
+		{
+			var->side_dist_y += var->delta_y;
+			var->map_y += var->step_y;
+			side = 1;
+		}
+		if (data->map[var->map_y][var->map_x] == '1')
+			hit = 1;
+	}
+	return (side);
 }
 
-t_point single_ray(t_data *data, double angle)
+t_point	single_ray(t_data *data, double angle)
 {
-    t_dda var;
-    int side ;
-    
-    dda_init(data, &var, angle);
-    side = dda_loop(data, &var);
-    return(hit_point(data, &var, side));
+	t_dda	var;
+	int		side;
+
+	dda_init(data, &var, angle);
+	side = dda_loop(data, &var);
+	return (hit_point(data, &var, side));
 }
 
 void	cast_all_rays(t_data *data)
@@ -108,23 +91,24 @@ void	cast_all_rays(t_data *data)
 	t_point	hit;
 	int		i;
 
-	start = data->player.rotationAngle - (FOV / 2);
+	start = data->player.rotation_angle - (FOV / 2);
 	i = 0;
-	while (i < WIDTH) // num
+	while (i < WIDTH)
 	{
 		ray_angle = start + i * (FOV / WIDTH);
 		hit = single_ray(data, ray_angle);
-		bresenham_algo(data, data->player.x * CELL,  data->player.y *CELL, hit.x, hit.y, 0x00008B);
+		bresenham_algo(data, data->player.x * CELL, data->player.y * CELL,
+			hit.x, hit.y, 0x00008B);
 		data->rays[i].angle = ray_angle;
-		data->rays[i].hitX = hit.x;
-		data->rays[i].hitY = hit.y;
+		data->rays[i].hitx = hit.x;
+		data->rays[i].hity = hit.y;
 		data->rays[i].side = orientation(hit.side, i, data);
 		data->rays[i].distance = get_distance(hit.x - data->player.x * CELL,
-				hit.y - data->player.y * CELL);	
-		if(data->rays[i].side == 'N' || data->rays[i].side == 'S')
-			data->rays[i].wall_x = fmod(hit.x,CELL) / CELL;
+				hit.y - data->player.y * CELL);
+		if (data->rays[i].side == 'N' || data->rays[i].side == 'S')
+			data->rays[i].wall_x = fmod(hit.x, CELL) / CELL;
 		else
-			data->rays[i].wall_x = fmod(hit.y,CELL) / CELL;
+			data->rays[i].wall_x = fmod(hit.y, CELL) / CELL;
 		i++;
 	}
 }
