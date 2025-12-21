@@ -44,31 +44,28 @@ int	check_path(char *path)
 	int	fd;
 
 	fd = open(path, O_RDONLY);
-	
 	if (fd < 0)
 		return (0);
 	close(fd);
 	return (1);
 }
 
-int count_comas(char *s)
+int	count_comas(char *s)
 {
-	int i;
-	int c;
+	int	i;
+	int	c;
 
 	c = 0;
 	i = 0;
-
 	while (s[i])
 	{
-		if(s[i] == ',')
+		if (s[i] == ',')
 			c++;
 		i++;
 	}
-	if(c > 2)
-		return(0);
-	return(1);
-	
+	if (c > 2)
+		return (0);
+	return (1);
 }
 
 int	check_color(char *color, int *value)
@@ -78,8 +75,8 @@ int	check_color(char *color, int *value)
 	int		i;
 	int		rgb[3];
 
-	if(!count_comas(color))
-		return(0);
+	if (!count_comas(color))
+		return (0);
 	colors = ft_split(color, ',');
 	if (!colors || !colors[0] || !colors[1] || !colors[2] || colors[3])
 		return (0);
@@ -97,5 +94,3 @@ int	check_color(char *color, int *value)
 	*value = ((rgb[0] << 16) | (rgb[1] << 8) | rgb[2]);
 	return (1);
 }
-
-

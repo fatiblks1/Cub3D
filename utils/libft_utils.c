@@ -27,13 +27,13 @@ int	ft_strcmp(char *s1, char *s2)
 
 void	print_str(char *s)
 {
-	if(!s)
-	{
-		write(1,"hh\n",3);
-		return;
-	}
 	int	i;
 
+	if (!s)
+	{
+		write(1, "hh\n", 3);
+		return ;
+	}
 	i = 0;
 	while (s[i])
 	{

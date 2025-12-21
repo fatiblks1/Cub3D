@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 03:45:54 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/20 01:20:39 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/21 04:55:36 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,8 +97,6 @@ void	cast_all_rays(t_data *data)
 	{
 		ray_angle = start + i * (FOV / WIDTH);
 		hit = single_ray(data, ray_angle);
-		bresenham_algo(data, data->player.x * CELL, data->player.y * CELL,
-			hit.x, hit.y, 0x00008B);
 		data->rays[i].angle = ray_angle;
 		data->rays[i].hitx = hit.x;
 		data->rays[i].hity = hit.y;

@@ -81,7 +81,7 @@ char	**copy(char *s, char c, char **r)
 
 char	**ft_split(char *s, char c)
 {
-	char	**r;
+	char **r;
 
 	if (!s)
 		return (NULL);

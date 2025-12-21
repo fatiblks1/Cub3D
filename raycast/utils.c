@@ -6,51 +6,11 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 03:42:18 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/20 01:36:39 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/20 17:41:14 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
-
-void	bresenham_algo(t_data *data, int x0, int y0, int x1, int y1, int color)
-{
-	int	dx;
-	int	dy;
-	int	sx;
-	int	sy;
-	int	err;
-	int	e2;
-
-	dx = abs(x1 - x0);
-	dy = abs(y1 - y0);
-	if (x0 < x1)
-		sx = 1;
-	else
-		sx = -1;
-	if (y0 < y1)
-		sy = 1;
-	else
-		sy = -1;
-	err = dx - dy;
-	while (1)
-	{
-		if (x0 >= 0 && x0 < WIDTH && y0 >= 0 && y0 < HEIGHT)
-			pixel_put(data, x0, y0, color);
-		if (x0 == x1 && y0 == y1)
-			break ;
-		e2 = 2 * err;
-		if (e2 > -dy)
-		{
-			err -= dy;
-			x0 += sx;
-		}
-		if (e2 < dx)
-		{
-			err += dx;
-			y0 += sy;
-		}
-	}
-}
 
 double	normalize_angle(double angle)
 {
@@ -98,7 +58,7 @@ void	check_side(t_data *data, t_dda *var)
 	else
 	{
 		var->step_x = 1;
-		var->side_dist_x = (var->map_x + 1.0 - data->player.x) * var->delta_x;
+		var->side_dist_x = (var->map_x + 1 - data->player.x) * var->delta_x;
 	}
 	if (var->dir_y < 0)
 	{
@@ -108,6 +68,6 @@ void	check_side(t_data *data, t_dda *var)
 	else
 	{
 		var->step_y = 1;
-		var->side_dist_y = (var->map_y + 1.0 - data->player.y) * var->delta_y;
+		var->side_dist_y = (var->map_y + 1 - data->player.y) * var->delta_y;
 	}
 }

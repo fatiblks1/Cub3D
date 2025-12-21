@@ -10,7 +10,8 @@ char	*trim_line(char *line)
 
 	start = 0;
 	end = ft_strlen(line) - 1;
-	while (line[start] && (line[start] == ' ' || line[start] == '\t' || line[start] == '\n' ))
+	while (line[start] && (line[start] == ' ' || line[start] == '\t'
+			|| line[start] == '\n'))
 		start++;
 	while (end >= start && (line[end] == ' ' || line[end] == '\t'
 			|| line[end] == '\n'))
@@ -65,7 +66,6 @@ char	**add_line_to_map(int *height, char *line, char **map)
 	return (tmp);
 }
 
-
 void	*ft_memset(void *pointer, int value, int count)
 {
 	int	i;
@@ -78,7 +78,6 @@ void	*ft_memset(void *pointer, int value, int count)
 	}
 	return (pointer);
 }
-
 
 void	*ft_memcpy(void *dest, void *src, int n)
 {
@@ -97,5 +96,3 @@ void	*ft_memcpy(void *dest, void *src, int n)
 	}
 	return (dest);
 }
-
-

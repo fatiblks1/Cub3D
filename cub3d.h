@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/20 01:34:34 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/21 03:38:54 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -221,4 +221,5 @@ void				bresenham_algo(t_data *data, int x0, int y0, int x1, int y1,
 char				orientation(int side, int i, t_data *data);
 double				get_distance(double x, double y);
 void				check_side(t_data *data, t_dda *var);
+int mouse_move(int x, int y, void *param);
 #endif

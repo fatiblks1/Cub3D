@@ -2,8 +2,6 @@
 
 #include "../cub3d.h"
 
-
-
 void	initialize(t_check *check)
 {
 	check->start_end[0] = 0;
@@ -24,21 +22,21 @@ int	is_map_char(char c)
 	return (0);
 }
 
-
-char *trimi_l9dam(char *s)
+char	*trimi_l9dam(char *s)
 {
-	int len;
-	char *r;
-	int i;
+	int		len;
+	char	*r;
+	int		i;
 
-	if(!s)
-		return(NULL);
+	if (!s)
+		return (NULL);
 	len = ft_strlen(s);
-	while (len > 0 && (s[len - 1] == ' ' || s[len - 1] == '\t' || s[len - 1] == '\n'))
+	while (len > 0 && (s[len - 1] == ' ' || s[len - 1] == '\t' || s[len
+			- 1] == '\n'))
 		len--;
-	r = gar_coll(len + 1,'a');
-	if(!r)
-		return(NULL);
+	r = gar_coll(len + 1, 'a');
+	if (!r)
+		return (NULL);
 	i = 0;
 	while (i < len)
 	{
@@ -46,5 +44,5 @@ char *trimi_l9dam(char *s)
 		i++;
 	}
 	r[i] = '\0';
-	return(r);
+	return (r);
 }
