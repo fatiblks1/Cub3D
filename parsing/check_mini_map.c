@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 16:12:11 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/19 16:12:12 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/12/21 15:18:30 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ int	check_in_map(t_map_config *map_config, int i, int j, int len)
 		if (i == 0 || i == map_config->height - 1 || j == 0 || j == len - 1)
 			return (0);
 		// here i have to rectangle the map by adding the spaces by first i have to check if the mape is surounded by 1
-		rectangle_map(map_config);
+		//rectangle_map(map_config);
 		if (map_config->map[i - 1][j] == ' ' || map_config->map[i + 1][j] == ' '
 			|| map_config->map[i][j + 1] == ' ' || map_config->map[i][j
 			- 1] == ' ')
@@ -103,6 +103,7 @@ int	check_mini_map(t_map_config *map_config)
 
 	i = 0;
 	count_players = 0;
+	rectangle_map(map_config);
 	while (map_config->map[i])
 	{
 		len = ft_strlen(map_config->map[i]);
