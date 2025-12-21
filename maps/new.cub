@@ -1,18 +1,17 @@
 NO        textures/2.xpm
-     F     1 , 169 , 255           
 SO      textures/2.xpm        
    WE      textures/up.xpm
-        EA   textures/up.xpm
-
-            C       255,0,120
+EA   textures/up.xpm
 
 
 
-111111
-1000W01
-1000001
-1000001
-100000111
-1111000001
-100000111
-1111111
+
+
+
+
+     F     1 , 169 , 255           
+C       255,0,120
+
+ 1
+1N1
+ 1

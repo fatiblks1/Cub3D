@@ -53,7 +53,7 @@ int	main(int argc, char **argv)
 	t_data			data;
 	int				fd;
 
-	// atexit(f);
+	//atexit(f);
 	if (argc != 2)
 	{
 		print_str("Usage: ./cub3d <map.cub>\n");
