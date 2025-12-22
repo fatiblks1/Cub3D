@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 03:42:18 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/20 17:41:14 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/22 00:08:54 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,4 +70,11 @@ void	check_side(t_data *data, t_dda *var)
 		var->step_y = 1;
 		var->side_dist_y = (var->map_y + 1 - data->player.y) * var->delta_y;
 	}
+}
+
+int check_bounds(t_data *data, t_dda *var)
+{
+	if(var->map_y < 0 || var->map_y >= data->config.height || var->map_x < 0 || var->map_x >= data->config.width || data->map[var->map_y][var->map_x] == ' ')
+		return (1);
+	return (0);
 }

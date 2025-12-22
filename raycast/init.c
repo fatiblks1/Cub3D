@@ -6,19 +6,20 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/20 17:40:23 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/21 03:38:13 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/22 02:42:31 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
-static void	ft_error(void *value)
+static int	ft_error(void *value)
 {
-	if (!value)//free shit
-		exit(1);
+	if (!value)
+		return (1);
+	return (0);
 }
 
-void	init_window(t_data *data, t_map_config *mapy)
+int	init_window(t_data *data, t_map_config *mapy)
 {
 	data->mlx = mlx_init();
 	ft_error(data->mlx);
@@ -36,7 +37,7 @@ void	init_window(t_data *data, t_map_config *mapy)
 	mlx_hook(data->window, 3, 1L << 1, key_released, data);
 	mlx_hook(data->window, CLOSE_BUTTON, 0, close_window, data);
 	mlx_hook(data->window, 6, 1L << 6, mouse_move, data);
-		
+	return (0);		
 }
 
 double	player_direction(t_data *data)
@@ -59,12 +60,12 @@ double	player_direction(t_data *data)
 
 void	init_player(t_data *data, t_map_config *config)
 {
-	data->player.x = config->x;
-	data->player.y = config->y;
+	data->player.x = config->x + 0.5;
+	data->player.y = config->y + 0.5;
 	data->player.dir_x = 0;
 	data->player.dir_y = 0;
 	data->player.rotation_angle = player_direction(data);
-	data->player.speed = 0.05;
+	data->player.speed = 0.10;
 	data->player.rot_speed = (M_PI / 180);
 }
 

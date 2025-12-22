@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/20 17:41:00 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/21 04:02:49 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/21 23:22:57 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ int mouse_move(int x, int y, void *param)
     data = (t_data *)param;
     delta_x = x - last_x;
     last_x = x;
-    data->player.rotation_angle += delta_x * 0.003;
+    data->player.rotation_angle += delta_x * M_SENSE;//sens
     return (0);
 }
 

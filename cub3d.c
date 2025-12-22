@@ -42,10 +42,18 @@ void	print_map(t_map_config *map_config)
 		i++;
 	}
 }
-void	f(void)
+
+void config_init(t_map_config map_config)
 {
-	system("leaks cub3D");
+	map_config.map = NULL;
+	map_config.height = 0;
+	map_config.width = 0;
+	map_config.no = NULL;
+	map_config.so = NULL;
+	map_config.we = NULL;
+	map_config.ea = NULL;
 }
+
 
 int	main(int argc, char **argv)
 {
@@ -53,7 +61,6 @@ int	main(int argc, char **argv)
 	t_data			data;
 	int				fd;
 
-	//atexit(f);
 	if (argc != 2)
 	{
 		print_str("Usage: ./cub3d <map.cub>\n");
@@ -67,13 +74,6 @@ int	main(int argc, char **argv)
 	fd = open(argv[1], O_RDONLY);
 	if (fd < 0)
 		return (1);
-	map_config.map = NULL;
-	map_config.height = 0;
-	map_config.width = 0;
-	map_config.no = NULL;
-	map_config.so = NULL;
-	map_config.we = NULL;
-	map_config.ea = NULL;
 	if (!check_map(fd, &map_config))
 	{
 		print_str("Error: Invalid map configuration.\n");
@@ -92,12 +92,14 @@ int	main(int argc, char **argv)
 	}
 	print_map(&map_config);
 	print_str("Mini-map validation passed.\n");
-	// raycast(data);
-	init_window(&data, &map_config);
+	if( init_window(&data, &map_config) == 1)
+	{
+		gar_coll(0, 'f');
+		close(fd);
+	}
 	init_player(&data, &map_config);
 	mlx_loop_hook(data.mlx, game, &data);
 	mlx_loop(data.mlx);
-	////
 	gar_coll(0, 'f');
 	close(fd);
 	return (0);

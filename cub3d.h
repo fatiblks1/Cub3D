@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/21 15:47:48 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/12/22 02:38:50 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,10 +32,11 @@
 # define CLOSE_BUTTON 17
 
 // MOVEMENTS
-# define FORWARD 126
-# define BACK 125
-# define LEFT 123
-# define RIGHT 124
+# define FORWARD 13
+# define BACK 1
+# define LEFT 0
+# define RIGHT 2
+# define M_SENSE 0.001
 
 # define FOV (M_PI / 8)
 
@@ -206,20 +207,19 @@ void				*gar_coll(int size, char flag);
 int					key_hook(int keycode, t_data *data);
 int					key_released(int keycode, t_data *data);
 int					close_window(t_data *data);
-void				display_map(t_data *data);
-void				init_window(t_data *data, t_map_config *t_map_config);
+void				display(t_data *data);
+int				init_window(t_data *data, t_map_config *t_map_config);
 void				init_player(t_data *data, t_map_config *s_map_config);
 void				pixel_put(t_data *data, int x, int y, int color);
 double				normalize_angle(double angle);
-char				wall_orientation(t_data *data, int i);
 void				background(t_data *data, t_map_config *config);
 void				render_wall(t_data *data);
 void				cast_all_rays(t_data *data);
 int					game(t_data *data, t_map_config *config);
-void				bresenham_algo(t_data *data, int x0, int y0, int x1, int y1,
-						int color);
 char				orientation(int side, int i, t_data *data);
 double				get_distance(double x, double y);
 void				check_side(t_data *data, t_dda *var);
 int mouse_move(int x, int y, void *param);
+int check_bounds(t_data *data, t_dda *var);
+void	bresenham_algo(t_data *data, int x0, int y0, int x1, int y1, int color);
 #endif

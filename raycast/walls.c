@@ -14,7 +14,7 @@ double	find_wall_height(t_data *data, int i)
 	double		dist_proj_plane;
 
 	dist_proj_plane = (WIDTH / 2) / tan(FOV / 2);
-	height = (CELL * dist_proj_plane) / correct_distortion(data, i);
+	height =  dist_proj_plane / correct_distortion(data, i);
 		// fov kbir atban fih l fish eye effects
 	return (height);
 } // converts hight into pixels

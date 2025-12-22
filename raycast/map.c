@@ -6,11 +6,84 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/20 17:40:30 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/21 04:56:03 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/22 03:05:24 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   utils.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/13 03:42:18 by nrais             #+#    #+#             */
+/*   Updated: 2025/12/13 03:45:16 by nrais            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../cub3d.h"
+
+// void	draw_player(t_data *data, int xc, int yc, int r, int color)
+// {
+// 	int	y;
+// 	int	x;
+
+// 	y = -r;
+// 	while (y <= r)
+// 	{
+// 		x = -r;
+// 		while (x <= r)
+// 		{
+// 			if (x * x + y * y <= r * r)
+// 				pixel_put(data, xc + x, yc + y, color);
+// 			x++;
+// 		}
+// 		y++;
+// 	}
+// }
+
+// void	bresenham_algo(t_data *data, int x0, int y0, int x1, int y1, int color)
+// {
+// 	int	dx;
+// 	int	dy;
+// 	int	sx;
+// 	int	sy;
+// 	int	err;
+// 	int	e2;
+
+// 	dx = abs(x1 - x0);
+// 	dy = abs(y1 - y0);
+// 	if (x0 < x1)
+// 		sx = 1;
+// 	else
+// 		sx = -1;
+// 	if (y0 < y1)
+// 		sy = 1;
+// 	else
+// 		sy = -1;
+// 	err = dx - dy;
+// 	while (1)
+// 	{
+// 		if (x0 >= 0 && x0 < WIDTH && y0 >= 0 && y0 < HEIGHT)
+// 			pixel_put(data, x0, y0, color);
+// 		if (x0 == x1 && y0 == y1)
+// 			break ;
+// 		e2 = 2 * err;
+// 		if (e2 > -dy)
+// 		{
+// 			err -= dy;
+// 			x0 += sx;
+// 		}
+// 		if (e2 < dx)
+// 		{
+// 			err += dx;
+// 			y0 += sy;
+// 		}
+// 	}
+// }
+
 
 char	orientation(int side, int i, t_data *data)
 {
@@ -35,7 +108,7 @@ char	orientation(int side, int i, t_data *data)
 }
 
 // minimap
-void	display_map(t_data *data)
+void	display(t_data *data)
 {
 	// int	x;
 	// int	y;
@@ -68,7 +141,7 @@ void	display_map(t_data *data)
 	// 	}
 	// 	y++;
 	// }
-	// // draw_player(data, data->player.x * CELL, data->player.y * CELL, 2,
-	// 	// 0xFF0000);
+	// draw_player(data, data->player.x * CELL, data->player.y * CELL, 2,
+	// 	0xFF0000);
 	cast_all_rays(data);
 }
