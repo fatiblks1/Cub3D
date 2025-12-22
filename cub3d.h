@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/22 02:38:50 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/22 19:36:20 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@
 # include <sys/time.h>
 # include <unistd.h>
 
+# define BUFFER_SIZE 1337
+
 # define TITLE "cub3D"
 # define WIDTH 1400
 # define HEIGHT 1000
@@ -31,7 +33,6 @@
 # define ESC 53
 # define CLOSE_BUTTON 17
 
-// MOVEMENTS
 # define FORWARD 13
 # define BACK 1
 # define LEFT 0
@@ -77,7 +78,7 @@ typedef struct s_check
 
 	int				start_end[2];
 }					t_check;
-////////////********RAYCASTING**********///////////
+
 typedef struct s_player
 {
 	double			x;
@@ -119,7 +120,6 @@ typedef struct s_texture
 	int				endian;
 }					t_texture;
 
-// dda shit
 typedef struct s_dda
 {
 	double			dir_x;
@@ -135,7 +135,6 @@ typedef struct s_dda
 
 }					t_dda;
 
-// mlx data
 typedef struct s_data
 {
 	void			*window;
@@ -158,10 +157,6 @@ typedef struct s_data
 	t_texture		tex_ea;
 }					t_data;
 
-////////////////***********************//////////////
-
-// libft
-int					ft_strlen(char *s);
 int					ft_strcmp(char *s1, char *s2);
 void				print_str(char *s);
 char				*ft_strdup(char *s);
@@ -172,7 +167,6 @@ char				**ft_split(char *s, char c);
 void				*ft_memset(void *pointer, int value, int count);
 void				*ft_memcpy(void *dest, void *src, int n);
 
-// parsing utils
 int					count_dots(char *filename);
 int					open_file(char *filename);
 int					check_file(char *filename);
@@ -202,13 +196,17 @@ int					check_line(char *line);
 void				load_textures(t_data *data);
 
 char				*get_next_line(int fd);
+char				*ft_strjoin(char *s1, char *s2);
+char				*ft_substr(char *s, int start, int len);
+int					ft_strlen(char *str);
+int					ft_find(char *s, int c);
 void				*gar_coll(int size, char flag);
-// raycasting functions
+
 int					key_hook(int keycode, t_data *data);
 int					key_released(int keycode, t_data *data);
 int					close_window(t_data *data);
 void				display(t_data *data);
-int				init_window(t_data *data, t_map_config *t_map_config);
+int					init_window(t_data *data, t_map_config *t_map_config);
 void				init_player(t_data *data, t_map_config *s_map_config);
 void				pixel_put(t_data *data, int x, int y, int color);
 double				normalize_angle(double angle);
@@ -219,7 +217,6 @@ int					game(t_data *data, t_map_config *config);
 char				orientation(int side, int i, t_data *data);
 double				get_distance(double x, double y);
 void				check_side(t_data *data, t_dda *var);
-int mouse_move(int x, int y, void *param);
-int check_bounds(t_data *data, t_dda *var);
-void	bresenham_algo(t_data *data, int x0, int y0, int x1, int y1, int color);
+int					mouse_move(int x, int y, void *param);
+int					check_bounds(t_data *data, t_dda *var);
 #endif

@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   gc.c                                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/22 19:20:33 by fbelkass          #+#    #+#             */
+/*   Updated: 2025/12/22 19:20:34 by fbelkass         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../cub3d.h"
 
@@ -60,8 +71,8 @@ void	gc_free_all(void)
 
 void	*gar_coll(int size, char flag)
 {
-	void *ptr;
-	t_gc *node;
+	void	*ptr;
+	t_gc	*node;
 
 	if (flag == 'f')
 		return (gc_free_all(), NULL);

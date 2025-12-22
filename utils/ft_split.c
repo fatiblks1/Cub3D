@@ -1,32 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_split.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/22 19:20:23 by fbelkass          #+#    #+#             */
+/*   Updated: 2025/12/22 19:31:58 by fbelkass         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../cub3d.h"
-
-char	*ft_substr(char *s, int start, int len)
-{
-	char	*r;
-	int		i;
-	int		slen;
-
-	if (!s)
-		return (NULL);
-	if (start > ft_strlen(s) || len == 0)
-		return (ft_strdup(""));
-	if (ft_strlen(s) - start < len)
-		slen = ft_strlen(s) - start;
-	else
-		slen = len;
-	r = gar_coll((slen + 1) * sizeof(char), 'a');
-	if (!r)
-		return (NULL);
-	i = 0;
-	while (i < slen)
-	{
-		r[i] = s[start + i];
-		i++;
-	}
-	r[i] = '\0';
-	return (r);
-}
 
 char	**free_splitted(char **splitted, int i)
 {
@@ -38,8 +22,8 @@ char	**free_splitted(char **splitted, int i)
 
 int	count(char *s, char c)
 {
-	size_t	i;
-	size_t	j;
+	int	i;
+	int	j;
 
 	j = 0;
 	i = 0;
@@ -81,7 +65,7 @@ char	**copy(char *s, char c, char **r)
 
 char	**ft_split(char *s, char c)
 {
-	char **r;
+	char	**r;
 
 	if (!s)
 		return (NULL);

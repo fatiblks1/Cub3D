@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   frame.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 09:54:51 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/22 01:31:24 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/22 20:07:33 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,8 @@ void	update_frame(t_data *data)
 	if (pos_y < 0 || pos_y >= data->config.height || pos_x < 0
 		|| pos_x >= data->config.width)
 		return ;
-	if (data->map[(int)pos_y][(int)pos_x] != '1' && data->map[(int)pos_y][(int)pos_x] != ' ')
+	if (data->map[(int)pos_y][(int)pos_x] != '1'
+		&& data->map[(int)pos_y][(int)pos_x] != ' ')
 	{
 		data->player.x = pos_x;
 		data->player.y = pos_y;
@@ -36,7 +37,7 @@ void	render_frame(t_data *data, t_map_config *config)
 {
 	background(data, config);
 	render_wall(data);
-	display(data);
+	cast_all_rays(data);
 	mlx_put_image_to_window(data->mlx, data->window, data->img, 0, 0);
 }
 

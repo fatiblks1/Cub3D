@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 16:12:07 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/21 15:45:56 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/12/22 20:14:49 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,9 +48,8 @@ int	pars3(char *line, t_check *check)
 	{
 		if (check->start_end[0])
 			check->start_end[1] = 1;
-				// i have to trimm after the map and check after map
 	}
-	else if (check->start_end[1] || (new &&new[0]))
+	else if (check->start_end[1] || (new && new[0]))
 		return (0);
 	return (1);
 }
@@ -87,6 +86,8 @@ int	check_map(int fd, t_map_config *map_config)
 	t_check	check;
 
 	line = get_next_line(fd);
+	if (!line)
+		return (0);
 	initialize(&check);
 	while (line)
 	{

@@ -1,49 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cub3d.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/22 20:02:31 by fbelkass          #+#    #+#             */
+/*   Updated: 2025/12/22 20:04:15 by fbelkass         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "cub3d.h"
 
-// print the map config
-void	print_map(t_map_config *map_config)
-{
-	int	i;
-	int	j;
-
-	if (!map_config)
-	{
-		printf("Map config is NULL\n");
-		return ;
-	}
-	printf("=== Map Configuration ===\n");
-	printf("NO: %s\n", map_config->no ? map_config->no : "(null)");
-	printf("SO: %s\n", map_config->so ? map_config->so : "(null)");
-	printf("WE: %s\n", map_config->we ? map_config->we : "(null)");
-	printf("EA: %s\n", map_config->ea ? map_config->ea : "(null)");
-	printf("Floor color (F): %d\n", map_config->f);
-	printf("Ceiling color (C): %d\n", map_config->c);
-	printf("Width: %d\n", map_config->width);
-	printf("Height: %d\n", map_config->height);
-	printf("Player position: x = %d, y = %d\n", map_config->x, map_config->y);
-	printf("Player direction: %c\n", map_config->direction);
-	printf("\n=== MAP ===\n");
-	if (!map_config->map)
-	{
-		printf("(Map is NULL)\n");
-		return ;
-	}
-	i = 0;
-	while (i < map_config->height)
-	{
-		j = 0;
-		while (map_config->map[i][j])
-		{
-			write(1, &map_config->map[i][j], 1);
-			j++;
-		}
-		write(1, "\n", 1);
-		i++;
-	}
-}
-
-void config_init(t_map_config map_config)
+void	config_init(t_map_config map_config)
 {
 	map_config.map = NULL;
 	map_config.height = 0;
@@ -54,6 +23,42 @@ void config_init(t_map_config map_config)
 	map_config.ea = NULL;
 }
 
+int	check_args_file(char *file, int nb)
+{
+	if (nb != 2)
+	{
+		print_str("Usage: ./cub3d <map.cub>\n");
+		return (0);
+	}
+	if (!check_file(file))
+	{
+		print_str("Error: smthg wrong with the file\n");
+		print_str("Usage: ./cub3d <map.cub>\n");
+		return (0);
+	}
+	return (1);
+}
+
+int	check_config_and_map(int fd, t_map_config *map_config)
+{
+	if (!check_map(fd, map_config))
+	{
+		print_str("Error: Invalid map configuration.\n");
+		gar_coll(0, 'f');
+		close(fd);
+		return (0);
+	}
+	print_str("Map configuration seems OK.\n");
+	if (!check_mini_map(map_config))
+	{
+		print_str("Error: Mini-map is not valid\n");
+		gar_coll(0, 'f');
+		close(fd);
+		return (0);
+	}
+	print_str("Mini-map validation passed.\n");
+	return (1);
+}
 
 int	main(int argc, char **argv)
 {
@@ -61,41 +66,18 @@ int	main(int argc, char **argv)
 	t_data			data;
 	int				fd;
 
-	if (argc != 2)
-	{
-		print_str("Usage: ./cub3d <map.cub>\n");
+	if (!check_args_file(argv[1], argc))
 		return (1);
-	}
-	if (!check_file(argv[1]))
-	{
-		print_str("Usage: ./cub3d <map.cub>\n");
-		return (1);
-	}
 	fd = open(argv[1], O_RDONLY);
 	if (fd < 0)
 		return (1);
-	if (!check_map(fd, &map_config))
+	if (!check_config_and_map(fd, &map_config))
+		return (1);
+	if (init_window(&data, &map_config) == 1)
 	{
-		print_str("Error: Invalid map configuration.\n");
 		gar_coll(0, 'f');
 		close(fd);
 		return (1);
-	}
-	print_str("Map configuration seems OK.\n");
-	print_map(&map_config);
-	if (!check_mini_map(&map_config))
-	{
-		print_str("Error: Mini-map is not valid (not closed or invalid chars).\n");
-		gar_coll(0, 'f');
-		close(fd);
-		return (1);
-	}
-	print_map(&map_config);
-	print_str("Mini-map validation passed.\n");
-	if( init_window(&data, &map_config) == 1)
-	{
-		gar_coll(0, 'f');
-		close(fd);
 	}
 	init_player(&data, &map_config);
 	mlx_loop_hook(data.mlx, game, &data);

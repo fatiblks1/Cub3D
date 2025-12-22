@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 03:42:18 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/22 00:08:54 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/22 19:15:09 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,9 @@ double	normalize_angle(double angle)
 
 void	background(t_data *data, t_map_config *config)
 {
-	int x, y;
+	int	x;
+	int	y;
+
 	(void)config;
 	y = 0;
 	while (y < HEIGHT)
@@ -50,10 +52,8 @@ void	check_side(t_data *data, t_dda *var)
 {
 	if (var->dir_x < 0)
 	{
-		var->step_x = -1;                                             
-			// movement dir
+		var->step_x = -1;
 		var->side_dist_x = (data->player.x - var->map_x) * var->delta_x;
-			// dist mn awal grid
 	}
 	else
 	{
@@ -72,9 +72,11 @@ void	check_side(t_data *data, t_dda *var)
 	}
 }
 
-int check_bounds(t_data *data, t_dda *var)
+int	check_bounds(t_data *data, t_dda *var)
 {
-	if(var->map_y < 0 || var->map_y >= data->config.height || var->map_x < 0 || var->map_x >= data->config.width || data->map[var->map_y][var->map_x] == ' ')
+	if (var->map_y < 0 || var->map_y >= data->config.height || var->map_x < 0
+		|| var->map_x >= data->config.width
+		|| data->map[var->map_y][var->map_x] == ' ')
 		return (1);
 	return (0);
 }

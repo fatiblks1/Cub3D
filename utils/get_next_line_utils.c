@@ -1,41 +1,12 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   get_next_line_utils.c                              :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/18 21:24:59 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/21 05:31:56 by nrais            ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
 #include "../cub3d.h"
 
-char	*ft_strdup(const char *src)
-{
-	char	*d;
-	size_t	i;
-
-	i = 0;
-	d = (char *)malloc(ft_strlen(src) + 1);
-	if (!d)
-		return (0);
-	while (src[i])
-	{
-		d[i] = src[i];
-		i++;
-	}
-	d[i] = '\0';
-	return (d);
-}
-
-char	*ft_strjoin(char const *s1, char const *s2)
+char	*ft_strjoin(char *s1, char *s2)
 {
 	char	*t;
-	size_t	i;
-	size_t	j;
-	size_t	a;
+	int		i;
+	int		j;
+	int		a;
 
 	if (!s1 && !s2)
 		return (NULL);
@@ -43,7 +14,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 		return (ft_strdup(s1));
 	if (!s1)
 		return (ft_strdup(s2));
-	t = (char *)malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
+	t = gar_coll(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1), 'a');
 	if (!t)
 		return (NULL);
 	i = 0;
@@ -58,11 +29,11 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	return (t);
 }
 
-char	*ft_substr(const char *s, unsigned int start, size_t len)
+char	*ft_substr(char *s, int start, int len)
 {
 	char	*result;
-	size_t	l1;
-	size_t	i;
+	int		l1;
+	int		i;
 
 	if (!s)
 		return (NULL);
@@ -74,7 +45,7 @@ char	*ft_substr(const char *s, unsigned int start, size_t len)
 		l1 = len;
 	if (l1 == 0)
 		return (ft_strdup(""));
-	result = (char *)malloc(sizeof(char) * (l1 + 1));
+	result = gar_coll(sizeof(char) * (l1 + 1), 'a');
 	if (!result)
 		return (NULL);
 	i = 0;
@@ -87,9 +58,9 @@ char	*ft_substr(const char *s, unsigned int start, size_t len)
 	return (result);
 }
 
-size_t	ft_strlen(const char *str)
+int	ft_strlen(char *str)
 {
-	size_t	i;
+	int	i;
 
 	i = 0;
 	while (str[i])
@@ -97,7 +68,7 @@ size_t	ft_strlen(const char *str)
 	return (i);
 }
 
-int	ft_find(const char *s, int c)
+int	ft_find(char *s, int c)
 {
 	int	i;
 

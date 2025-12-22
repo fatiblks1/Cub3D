@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/20 17:40:23 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/22 02:42:31 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/22 19:20:51 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	init_window(t_data *data, t_map_config *mapy)
 	mlx_hook(data->window, 3, 1L << 1, key_released, data);
 	mlx_hook(data->window, CLOSE_BUTTON, 0, close_window, data);
 	mlx_hook(data->window, 6, 1L << 6, mouse_move, data);
-	return (0);		
+	return (0);
 }
 
 double	player_direction(t_data *data)

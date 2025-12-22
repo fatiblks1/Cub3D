@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   walls.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/20 17:40:30 by nrais             #+#    #+#             */
+/*   Updated: 2025/12/22 19:16:30 by fbelkass         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../cub3d.h"
 
@@ -5,23 +16,21 @@ double	correct_distortion(t_data *data, int i)
 {
 	return (data->rays[i].distance * cos(data->rays[i].angle
 			- data->player.rotation_angle));
-		// projects the ray perpendicularely to avoid dik l fish eye
 }
 
 double	find_wall_height(t_data *data, int i)
 {
-	double		height;
-	double		dist_proj_plane;
+	double	height;
+	double	dist_proj_plane;
 
 	dist_proj_plane = (WIDTH / 2) / tan(FOV / 2);
-	height =  dist_proj_plane / correct_distortion(data, i);
-		// fov kbir atban fih l fish eye effects
+	height = dist_proj_plane / correct_distortion(data, i);
 	return (height);
-} // converts hight into pixels
+}
 
 t_texture	*get_wall_texture(t_data *data, int x, int *tex_x)
 {
-	t_texture *tex;
+	t_texture	*tex;
 
 	if (data->rays[x].side == 'N')
 		tex = &data->tex_no;

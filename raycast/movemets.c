@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   movemets.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/20 17:41:00 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/21 23:22:57 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/22 19:11:47 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,17 +49,16 @@ int	key_hook(int keycode, t_data *data)
 	return (0);
 }
 
-int mouse_move(int x, int y, void *param)
+int	mouse_move(int x, int y, void *param)
 {
-    t_data *data;
-    static int last_x;
-    int delta_x;
-    (void)y;
-	
-    data = (t_data *)param;
-    delta_x = x - last_x;
-    last_x = x;
-    data->player.rotation_angle += delta_x * M_SENSE;//sens
-    return (0);
-}
+	t_data		*data;
+	static int	last_x;
+	int			delta_x;
 
+	(void)y;
+	data = (t_data *)param;
+	delta_x = x - last_x;
+	last_x = x;
+	data->player.rotation_angle += delta_x * M_SENSE;
+	return (0);
+}

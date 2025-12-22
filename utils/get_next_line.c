@@ -1,14 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   get_next_line.c                                    :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/16 16:43:40 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/21 05:32:08 by nrais            ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
 
 #include "../cub3d.h"
 
@@ -20,7 +9,7 @@ static char	*read_and_save(int fd, char *buffer)
 
 	if (!buffer)
 		buffer = ft_strdup("");
-	1 && (new = (char *)malloc((size_t)BUFFER_SIZE + 1), byte_read = 1);
+	1 && (new = gar_coll(BUFFER_SIZE + 1, 'a'), byte_read = 1);
 	if (!buffer || !new)
 		return (free(buffer), free(new), NULL);
 	while (byte_read > 0)

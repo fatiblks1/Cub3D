@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   check_mini_map.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 16:12:11 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/22 02:50:20 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/22 19:06:21 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,8 +62,6 @@ int	check_in_map(t_map_config *map_config, int i, int j, int len)
 	{
 		if (i == 0 || i == map_config->height - 1 || j == 0 || j == len - 1)
 			return (0);
-		// here i have to rectangle the map by adding the spaces by first i have to check if the mape is surounded by 1
-		//rectangle_map(map_config);
 		if (map_config->map[i - 1][j] == ' ' || map_config->map[i + 1][j] == ' '
 			|| map_config->map[i][j + 1] == ' ' || map_config->map[i][j
 			- 1] == ' ')

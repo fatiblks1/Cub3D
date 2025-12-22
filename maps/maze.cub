@@ -1,16 +1,19 @@
-       NO textures/4.xpm              
+           
     F     20, 169, 2             
-SO textures/4.xpm            
-WE textures/4.xpm
+
 
 
 C 20, 127, 169
 
-    EA textures/4.xpm
 
 
 
 
+NO textures/f.xpm
+SO textures/f.xpm
+WE textures/n.xpm
+   
+EA textures/n.xpm
 
 
                                 
