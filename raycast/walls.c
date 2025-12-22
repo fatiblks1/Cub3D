@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   walls.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/20 17:40:30 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/22 19:16:30 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/12/22 23:01:55 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ double	find_wall_height(t_data *data, int i)
 	double	height;
 	double	dist_proj_plane;
 
-	dist_proj_plane = (WIDTH / 2) / tan(FOV / 2);
+	dist_proj_plane = (WIDTH / 2) / tan(data->fov / 2);
 	height = dist_proj_plane / correct_distortion(data, i);
 	return (height);
 }

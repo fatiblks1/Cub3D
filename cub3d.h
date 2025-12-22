@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/22 19:36:20 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/12/22 23:00:20 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,8 +38,6 @@
 # define LEFT 0
 # define RIGHT 2
 # define M_SENSE 0.001
-
-# define FOV (M_PI / 8)
 
 typedef struct s_gc
 {
@@ -145,6 +143,7 @@ typedef struct s_data
 	int				line_size;
 	int				endian;
 	char			**map;
+	double			fov;
 	t_player		player;
 	t_rays			rays[WIDTH];
 	t_map_config	config;
@@ -205,7 +204,6 @@ void				*gar_coll(int size, char flag);
 int					key_hook(int keycode, t_data *data);
 int					key_released(int keycode, t_data *data);
 int					close_window(t_data *data);
-void				display(t_data *data);
 int					init_window(t_data *data, t_map_config *t_map_config);
 void				init_player(t_data *data, t_map_config *s_map_config);
 void				pixel_put(t_data *data, int x, int y, int color);
@@ -219,4 +217,8 @@ double				get_distance(double x, double y);
 void				check_side(t_data *data, t_dda *var);
 int					mouse_move(int x, int y, void *param);
 int					check_bounds(t_data *data, t_dda *var);
+void				dda_init(t_data *data, t_dda *var, double angle);
+t_point				hit_point(t_data *data, t_dda *var, int side);
+int					dda_loop(t_data *data, t_dda *var);
+
 #endif

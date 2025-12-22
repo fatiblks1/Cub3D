@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/20 17:40:23 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/22 19:20:51 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/12/22 23:00:54 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ static int	ft_error(void *value)
 
 int	init_window(t_data *data, t_map_config *mapy)
 {
+	data->fov = M_PI / 8;
 	data->mlx = mlx_init();
 	ft_error(data->mlx);
 	data->config = *mapy;
