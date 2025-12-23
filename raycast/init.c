@@ -3,42 +3,40 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/20 17:40:23 by nrais             #+#    #+#             */
-/*   Updated: 2025/12/22 23:00:54 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/23 16:04:54 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3d.h"
 
-static int	ft_error(void *value)
-{
-	if (!value)
-		return (1);
-	return (0);
-}
-
 int	init_window(t_data *data, t_map_config *mapy)
 {
 	data->fov = M_PI / 8;
 	data->mlx = mlx_init();
-	ft_error(data->mlx);
+	if (!data->mlx)
+		return (0);
 	data->config = *mapy;
-	load_textures(data);
+	if (!load_textures(data))
+		return (0);
 	data->window = mlx_new_window(data->mlx, WIDTH, HEIGHT, TITLE);
-	ft_error(data->window);
+	if (!data->window)
+		return (0);
 	data->img = mlx_new_image(data->mlx, WIDTH, HEIGHT);
-	ft_error(data->img);
+	if (!data->img)
+		return (0);
 	data->addr = mlx_get_data_addr(data->img, &data->bpp, &data->line_size,
 			&data->endian);
-	ft_error(data->addr);
+	if (!data->addr)
+		return (0);
 	data->map = mapy->map;
 	mlx_hook(data->window, 2, 1L << 0, key_hook, data);
 	mlx_hook(data->window, 3, 1L << 1, key_released, data);
 	mlx_hook(data->window, CLOSE_BUTTON, 0, close_window, data);
 	mlx_hook(data->window, 6, 1L << 6, mouse_move, data);
-	return (0);
+	return (1);
 }
 
 double	player_direction(t_data *data)

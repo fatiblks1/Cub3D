@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/22 23:08:04 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/23 15:42:16 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -191,7 +191,7 @@ void				initialize(t_check *check);
 char				*trimi_l9dam(char *s);
 int					check_line(char *line);
 
-void				load_textures(t_data *data);
+int					load_textures(t_data *data);
 
 char				*get_next_line(int fd);
 char				*ft_strjoin(char *s1, char *s2);

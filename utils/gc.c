@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/22 19:20:33 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/22 19:20:34 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/12/23 15:54:28 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ void	*gar_coll(int size, char flag)
 		return (gc_free_all(), NULL);
 	ptr = malloc(size);
 	if (!ptr)
-		return (perror("malloc"), exit(1), NULL);
+		return (perror("malloc"), NULL);
 	node = gc_create_node(ptr);
 	if (!node)
 		return (free(ptr), NULL);

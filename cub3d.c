@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
+/*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/22 20:02:31 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/23 03:05:45 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/23 15:59:36 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ int	main(int argc, char **argv)
 		return (1);
 	if (!check_config_and_map(fd, &map_config))
 		return (1);
-	if (init_window(&data, &map_config) == 1)
+	if (!init_window(&data, &map_config))
 	{
 		gar_coll(0, 'f');
 		close(fd);

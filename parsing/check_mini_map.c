@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/19 16:12:11 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/23 14:38:04 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/12/23 15:55:22 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int	get_max_width(t_map_config *map_config)
 	return (max_width);
 }
 
-void	rectangle_map(t_map_config *map_config)
+int	rectangle_map(t_map_config *map_config)
 {
 	int		i;
 	int		max_width;
@@ -45,6 +45,8 @@ void	rectangle_map(t_map_config *map_config)
 		if (current_len < max_width)
 		{
 			new_line = gar_coll(max_width + 1, 'a');
+			if (!new_line)
+				return (0);
 			ft_memcpy(new_line, map_config->map[i], current_len);
 			ft_memset(new_line + current_len, ' ', max_width - current_len);
 			new_line[max_width] = '\0';
@@ -52,6 +54,7 @@ void	rectangle_map(t_map_config *map_config)
 		}
 		i++;
 	}
+	return (1);
 }
 
 int	check_in_map(t_map_config *map_config, int i, int j, int len)
@@ -101,7 +104,8 @@ int	check_mini_map(t_map_config *map_config)
 
 	i = 0;
 	count_players = 0;
-	rectangle_map(map_config);
+	if (!rectangle_map(map_config))
+		return (0);
 	while (map_config->map[i])
 	{
 		len = ft_strlen(map_config->map[i]);
