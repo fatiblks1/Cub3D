@@ -6,7 +6,7 @@
 /*   By: nrais <nrais@student.1337.ma>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 18:12:32 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/22 23:00:20 by nrais            ###   ########.fr       */
+/*   Updated: 2025/12/22 23:08:04 by nrais            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@
 # define TITLE "cub3D"
 # define WIDTH 1400
 # define HEIGHT 1000
-# define CELL 10
 
 # define ESC 53
 # define CLOSE_BUTTON 17
