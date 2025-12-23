@@ -6,7 +6,7 @@
 /*   By: fbelkass <fbelkass@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/22 19:24:30 by fbelkass          #+#    #+#             */
-/*   Updated: 2025/12/22 19:24:32 by fbelkass         ###   ########.fr       */
+/*   Updated: 2025/12/23 14:23:13 by fbelkass         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,8 +68,6 @@ int	handel_directions_colors(char *r, char *path, t_check *check,
 
 int	handel_map(char *line, t_map_config *map_config)
 {
-	if (line && line[0] == '\n')
-		return (1);
 	map_config->map = add_line_to_map(&map_config->height, line,
 			map_config->map);
 	if (!map_config->map)

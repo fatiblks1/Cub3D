@@ -1,5 +1,5 @@
 CC = cc 
-CFLAGS = -Wall -Werror -Wextra 
+CFLAGS = -Wall -Werror -Wextra
 MLX_FLAGS = -lmlx -framework OpenGL -framework AppKit 
 
 
